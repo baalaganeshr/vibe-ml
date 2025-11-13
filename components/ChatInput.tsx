@@ -1,4 +1,3 @@
-
 import React, { useState, useRef } from 'react';
 import SendIcon from './icons/SendIcon';
 import UploadIcon from './icons/UploadIcon';
@@ -53,7 +52,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
         type="button"
         onClick={handleUploadClick}
         disabled={isStreaming}
-        className="p-2 text-gray-500 rounded-full hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 disabled:opacity-50"
+        className="p-2 text-slate-500 rounded-full hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700 disabled:opacity-50 transition-colors"
       >
         <UploadIcon />
       </button>
@@ -68,14 +67,14 @@ const ChatInput: React.FC<ChatInputProps> = ({
             }
           }}
           placeholder="Describe your ML problem..."
-          className="w-full resize-none rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 py-3 pl-4 pr-12 text-gray-800 dark:text-gray-200 dark:placeholder-gray-400 focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500 dark:focus:border-green-500 dark:focus:ring-green-500"
+          className="w-full resize-none rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 pl-4 pr-12 text-slate-800 dark:text-slate-200 dark:placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:border-emerald-500 dark:focus:ring-emerald-500 transition-shadow"
           rows={1}
           disabled={isStreaming}
         />
         <button
           type="submit"
           disabled={!text.trim() || isStreaming}
-          className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full text-white bg-green-600 hover:bg-green-700 disabled:bg-gray-400 dark:disabled:bg-gray-500 disabled:cursor-not-allowed"
+          className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 dark:disabled:bg-slate-500 disabled:cursor-not-allowed transition-colors"
         >
           <SendIcon />
         </button>

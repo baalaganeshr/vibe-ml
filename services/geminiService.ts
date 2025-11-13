@@ -1,52 +1,59 @@
+import { GoogleGenAI, Chat, Content } from "@google/genai";
+import { type Message, Sender } from '../types';
 
-import { type Message } from '../types';
+// Initialize the Gemini client
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
-const cannedResponses: { keywords: string[]; response: string; delay?: number }[] = [
-  {
-    keywords: ['predict', 'churn'],
-    response: "Got it! To predict customer churn, I need to know which column represents whether a customer has churned or not. What is the name of the target column?",
-  },
-  {
-    keywords: ['column is', 'churned', 'label is'],
-    response: "Perfect! I'll train a model to predict customer churn using the 'churned' column. This will take a moment...",
-  },
-  {
-      keywords: ['uploaded'],
-      response: "Let's get started!"
-  },
-  {
-    keywords: ['default'],
-    response: "That's an interesting problem! Could you tell me more about what you'd like to achieve with this dataset?",
-  },
-];
+const getSystemInstruction = (hasDataset: boolean): string => {
+    let instruction = "You are Vibe, a friendly and expert machine learning assistant. Your goal is to help users build, train, and understand ML models through a natural language conversation. Be concise and helpful. Use markdown for formatting when appropriate.";
 
-async function* streamResponse(text: string, delay = 20) {
-  const words = text.split(' ');
-  for (const word of words) {
-    yield word + ' ';
-    await new Promise(resolve => setTimeout(resolve, delay));
-  }
-}
+    if (hasDataset) {
+        instruction += "\nThe user has uploaded a dataset. Guide them through selecting a prediction target, configuring, and training a model. When they confirm a target column (e.g., 'the column is churned'), respond with a message that includes the exact phrase \"I'll train a model\" to trigger the training UI. Do not add any punctuation or text after this phrase if you use it.";
+    } else {
+        instruction += "\nThe user has not uploaded a dataset yet. Guide them to upload a CSV file to begin the process. Explain what kind of ML problems they can solve, like churn prediction, sales forecasting, or lead scoring.";
+    }
+    return instruction;
+};
 
-export const getChatStream = (
+// Function to map our app's Message format to Gemini's Content format
+const formatHistory = (history: Message[]): Content[] => {
+    return history.map((msg): Content => {
+        // The sender 'ai' from our app maps to the 'model' role in Gemini
+        const role = msg.sender === Sender.AI ? 'model' : 'user';
+        return {
+            role: role,
+            parts: [{ text: msg.text }],
+        };
+    }).filter(content => 'text' in content.parts[0] && content.parts[0].text.trim() !== ''); // Filter out empty messages
+};
+
+
+export const getChatStream = async function* (
   userMessage: string,
   history: Message[],
   hasDataset: boolean
-): AsyncGenerator<string, void, unknown> => {
-  const lowerCaseMessage = userMessage.toLowerCase();
-  
-  if (!hasDataset && !lowerCaseMessage.includes('uploaded')) {
-     return streamResponse("Please upload a CSV file first so I can help you build a model.");
-  }
-  
-  let response = cannedResponses.find(r => r.keywords.includes('default'))!.response;
+): AsyncGenerator<string, void, unknown> {
+  try {
+    const formattedHistory = formatHistory(history);
+    
+    const chat: Chat = ai.chats.create({
+        model: 'gemini-2.5-pro',
+        history: formattedHistory,
+        config: {
+            systemInstruction: getSystemInstruction(hasDataset),
+        },
+    });
 
-  for (const canned of cannedResponses) {
-    if (canned.keywords.some(k => lowerCaseMessage.includes(k))) {
-      response = canned.response;
-      break;
+    const stream = await chat.sendMessageStream({ message: userMessage });
+    
+    for await (const chunk of stream) {
+        if (chunk.text) {
+            yield chunk.text;
+        }
     }
-  }
 
-  return streamResponse(response);
+  } catch (error) {
+    console.error("Gemini API call failed:", error);
+    yield "Sorry, I'm having trouble connecting to my brain right now. Please try again in a moment.";
+  }
 };

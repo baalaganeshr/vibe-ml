@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { PanelState, type Dataset, type TrainingResults } from '../types';
 import FileUploadPrompt from './FileUploadPrompt';
@@ -11,7 +10,6 @@ interface PreviewPanelProps {
   dataset: Dataset | null;
   results: TrainingResults | null;
   onTrainingComplete: (results: TrainingResults) => void;
-  theme: 'light' | 'dark';
 }
 
 const PreviewPanel: React.FC<PreviewPanelProps> = ({
@@ -19,7 +17,6 @@ const PreviewPanel: React.FC<PreviewPanelProps> = ({
   dataset,
   results,
   onTrainingComplete,
-  theme,
 }) => {
   const renderContent = () => {
     switch (state) {
@@ -28,7 +25,7 @@ const PreviewPanel: React.FC<PreviewPanelProps> = ({
       case PanelState.Training:
         return <TrainingProgress onComplete={onTrainingComplete} />;
       case PanelState.Results:
-        return results ? <ResultsPanel results={results} theme={theme} /> : <p>No results yet.</p>;
+        return results ? <ResultsPanel results={results} /> : <p>No results yet.</p>;
       case PanelState.Upload:
       default:
         return <FileUploadPrompt />;
@@ -36,7 +33,7 @@ const PreviewPanel: React.FC<PreviewPanelProps> = ({
   };
 
   return (
-    <div className="h-full w-full bg-gray-50 dark:bg-gray-900 p-6 overflow-y-auto">
+    <div className="h-full w-full bg-slate-50 dark:bg-slate-950 p-6 overflow-y-auto">
       {renderContent()}
     </div>
   );

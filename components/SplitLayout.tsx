@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useCallback } from 'react';
 
 interface SplitLayoutProps {
@@ -53,12 +52,12 @@ const SplitLayout: React.FC<SplitLayoutProps> = ({ left, right }) => {
 
       {/* Divider */}
       <div
-        className="group hidden h-full w-1 cursor-col-resize items-center bg-gray-200 dark:bg-gray-700 hover:bg-green-500 dark:hover:bg-green-600 md:flex"
+        className="group hidden h-full w-1 cursor-col-resize items-center bg-slate-200 dark:bg-slate-800 hover:bg-emerald-500 dark:hover:bg-emerald-600 md:flex"
         onMouseDown={handleMouseDown}
       >
-        <div className="h-10 w-full rounded-full bg-gray-300 dark:bg-gray-600 transition-colors group-hover:bg-green-500 dark:group-hover:bg-green-600"></div>
+        <div className="h-10 w-full rounded-full bg-slate-300 dark:bg-slate-700 transition-colors group-hover:bg-emerald-500 dark:group-hover:bg-emerald-600"></div>
       </div>
-      <div className="h-1 w-full cursor-row-resize bg-gray-200 dark:bg-gray-700 md:hidden" />
+      <div className="h-1 w-full cursor-row-resize bg-slate-200 dark:bg-slate-800 md:hidden" />
 
       {/* Right Panel */}
       <div

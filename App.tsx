@@ -1,8 +1,8 @@
-
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import SplitLayout from './components/SplitLayout';
 import ChatPanel from './components/ChatPanel';
 import PreviewPanel from './components/PreviewPanel';
+import Header from './components/Header';
 import { getChatStream } from './services/geminiService';
 import { Sender, PanelState, type Message, type Dataset, type TrainingResults } from './types';
 
@@ -51,21 +51,25 @@ const loadInitialState = () => {
 const initialState = loadInitialState();
 
 const App: React.FC = () => {
-  const [messages, setMessages] = useState<Message[]>(initialState.messages);
+  const getInitialMessages = (): Message[] => {
+    if (initialState.dataset) {
+      return [{
+        id: '1',
+        sender: Sender.AI,
+        text: `Welcome back! I see you have \`${initialState.dataset.filename}\` loaded. What would you like to do with it? For example, you can ask me to "predict customer churn".`,
+        timestamp: new Date().toISOString(),
+      }];
+    }
+    // loadInitialState already provides a default initial message
+    return initialState.messages;
+  };
+
+  const [messages, setMessages] = useState<Message[]>(getInitialMessages());
   const [panelState, setPanelState] = useState<PanelState>(initialState.panelState);
   const [dataset, setDataset] = useState<Dataset | null>(initialState.dataset);
   const [trainingResults, setTrainingResults] = useState<TrainingResults | null>(initialState.trainingResults);
   const [isStreaming, setIsStreaming] = useState(false);
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const savedTheme = localStorage.getItem('vibe-ml-theme');
-    if (savedTheme) {
-        return savedTheme as 'light' | 'dark';
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
   
-  const conversationHistory = useRef<Message[]>(messages);
-
   // Effect to save app state to localStorage
   useEffect(() => {
     try {
@@ -82,24 +86,6 @@ const App: React.FC = () => {
     }
   }, [messages, panelState, dataset, trainingResults]);
   
-  // Effect to manage dark mode class and save theme to localStorage
-  useEffect(() => {
-    if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-    } else {
-        document.documentElement.classList.remove('dark');
-    }
-    localStorage.setItem('vibe-ml-theme', theme);
-  }, [theme]);
-
-  useEffect(() => {
-    conversationHistory.current = messages;
-  }, [messages]);
-
-  const handleToggleTheme = useCallback(() => {
-      setTheme(prev => prev === 'light' ? 'dark' : 'light');
-  }, []);
-
   const handleSendMessage = useCallback(async (text: string) => {
     const userMessage: Message = {
       id: `user-${Date.now()}`,
@@ -107,7 +93,9 @@ const App: React.FC = () => {
       text,
       timestamp: new Date().toISOString(),
     };
-    setMessages(prev => [...prev, userMessage]);
+
+    const historyForApi = [...messages]; // History before new messages
+    
     setIsStreaming(true);
 
     const aiMessage: Message = {
@@ -116,11 +104,12 @@ const App: React.FC = () => {
       text: '',
       timestamp: new Date().toISOString(),
     };
-    setMessages(prev => [...prev, aiMessage]);
+    setMessages([...messages, userMessage, aiMessage]);
 
     try {
-      const stream = getChatStream(text, conversationHistory.current, dataset !== null);
+      const stream = getChatStream(text, historyForApi, dataset !== null);
       for await (const chunk of stream) {
+        // Use functional update here to avoid race conditions with other state updaters
         setMessages(prev =>
           prev.map(msg =>
             msg.id === aiMessage.id ? { ...msg, text: msg.text + chunk } : msg
@@ -141,7 +130,7 @@ const App: React.FC = () => {
     } finally {
       setIsStreaming(false);
     }
-  }, [dataset]);
+  }, [messages, dataset]);
 
   const handleFileUpload = useCallback((file: File) => {
     // In a real app, you would parse the CSV properly. Here we mock it.
@@ -162,10 +151,17 @@ const App: React.FC = () => {
       setPanelState(PanelState.Preview);
 
       const fileInfoMessage = `I see you have uploaded \`${file.name}\`. It has ${newDataset.rows} rows and ${newDataset.columns.length} columns: ${newDataset.columns.slice(0, 5).join(', ')}... What would you like to predict?`;
-      handleSendMessage(fileInfoMessage);
+      
+       const aiMessage: Message = {
+        id: `ai-${Date.now()}`,
+        sender: Sender.AI,
+        text: fileInfoMessage,
+        timestamp: new Date().toISOString(),
+      };
+      setMessages(prev => [...prev, aiMessage]);
     };
     reader.readAsText(file);
-  }, [handleSendMessage]);
+  }, []);
 
   const handleTrainingComplete = useCallback((results: TrainingResults) => {
     setTrainingResults(results);
@@ -181,29 +177,32 @@ const App: React.FC = () => {
     setMessages(prev => [...prev, aiMessage]);
   }, []);
 
+  const showSuggestions = !dataset && messages.filter(m => m.sender === Sender.User).length === 0;
+
   return (
-    <div className="h-screen w-screen bg-gray-50 dark:bg-gray-900 font-sans text-gray-800 dark:text-gray-200">
-      <SplitLayout
-        left={
-          <ChatPanel
-            messages={messages}
-            onSendMessage={handleSendMessage}
-            onFileUpload={handleFileUpload}
-            isStreaming={isStreaming}
-            theme={theme}
-            onToggleTheme={handleToggleTheme}
-          />
-        }
-        right={
-          <PreviewPanel
-            state={panelState}
-            dataset={dataset}
-            results={trainingResults}
-            onTrainingComplete={handleTrainingComplete}
-            theme={theme}
-          />
-        }
-      />
+    <div className="h-screen w-screen flex flex-col bg-slate-50 dark:bg-slate-950 dark:bg-grid-pattern text-slate-800 dark:text-slate-200">
+      <Header />
+      <main className="flex-grow min-h-0">
+        <SplitLayout
+          left={
+            <ChatPanel
+              messages={messages}
+              onSendMessage={handleSendMessage}
+              onFileUpload={handleFileUpload}
+              isStreaming={isStreaming}
+              showSuggestions={showSuggestions}
+            />
+          }
+          right={
+            <PreviewPanel
+              state={panelState}
+              dataset={dataset}
+              results={trainingResults}
+              onTrainingComplete={handleTrainingComplete}
+            />
+          }
+        />
+      </main>
     </div>
   );
 };

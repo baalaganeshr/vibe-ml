@@ -30,9 +30,37 @@ export interface FeatureImportance {
   importance: number;
 }
 
+export interface PRCPoint {
+  recall: number;
+  precision: number;
+}
+
+export interface EpochMetric {
+  epoch: number;
+  accuracy: number;
+  precision: number;
+  recall: number;
+  f1: number;
+}
+
+export interface ConfusionMatrix {
+  tp: number; // True Positives
+  tn: number; // True Negatives
+  fp: number; // False Positives
+  fn: number; // False Negatives
+}
+
 export interface TrainingResults {
   metrics: Metrics;
   featureImportance: FeatureImportance[];
+  prCurve: PRCPoint[];
+  trainingHistory: EpochMetric[];
+  confusionMatrix: ConfusionMatrix;
+  hyperparameters: {
+    epochs: number;
+    learningRate: number;
+    batchSize: number;
+  };
   // In a real app, this would contain more data like confusion matrix, etc.
 }
 

@@ -1,18 +1,15 @@
-
 import React, { useRef, useEffect } from 'react';
 import ChatMessage from './ChatMessage';
 import ChatInput from './ChatInput';
+import SuggestionChips from './SuggestionChips';
 import { type Message } from '../types';
-import MoonIcon from './icons/MoonIcon';
-import SunIcon from './icons/SunIcon';
 
 interface ChatPanelProps {
   messages: Message[];
   onSendMessage: (text: string) => void;
   onFileUpload: (file: File) => void;
   isStreaming: boolean;
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  showSuggestions: boolean;
 }
 
 const ChatPanel: React.FC<ChatPanelProps> = ({
@@ -20,8 +17,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
   onSendMessage,
   onFileUpload,
   isStreaming,
-  theme,
-  onToggleTheme,
+  showSuggestions,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -32,23 +28,14 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
   }, [messages]);
 
   return (
-    <div className="flex h-full flex-col bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700">
-      <header className="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
-        <h1 className="text-xl font-bold text-gray-800 dark:text-gray-200">Vibe ML Chat</h1>
-        <button
-          onClick={onToggleTheme}
-          className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-          aria-label="Toggle theme"
-        >
-          {theme === 'light' ? <MoonIcon className="w-5 h-5" /> : <SunIcon className="w-5 h-5" />}
-        </button>
-      </header>
+    <div className="flex h-full flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">
       <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-6">
         {messages.map((msg, index) => (
           <ChatMessage key={msg.id} message={msg} isStreaming={isStreaming && index === messages.length - 1} />
         ))}
       </div>
-      <div className="border-t border-gray-200 dark:border-gray-700 p-4">
+      {showSuggestions && <SuggestionChips onSendMessage={onSendMessage} />}
+      <div className="border-t border-slate-200 dark:border-slate-800 p-4">
         <ChatInput onSendMessage={onSendMessage} onFileUpload={onFileUpload} isStreaming={isStreaming} />
       </div>
     </div>
