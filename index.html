@@ -28,6 +28,14 @@
     from { opacity: 0; }
     to { opacity: 1; }
   }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes subtle-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.03); opacity: 1; }
+  }
   .animate-fade-in {
     animation: fadeIn 0.5s ease-in-out;
   }
@@ -37,6 +45,12 @@
   .dark .bg-grid-pattern {
     background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
     background-size: 2rem 2rem;
+  }
+  .animate-spin-slow {
+    animation: spin 20s linear infinite;
+  }
+  .animate-subtle-pulse {
+    animation: subtle-pulse 3s ease-in-out infinite;
   }
 </style>
 </head>

@@ -180,7 +180,7 @@ const App: React.FC = () => {
   const showSuggestions = !dataset && messages.filter(m => m.sender === Sender.User).length === 0;
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-slate-50 dark:bg-slate-950 dark:bg-grid-pattern text-slate-800 dark:text-slate-200">
+    <div className="h-screen w-screen flex flex-col bg-gradient-to-br from-slate-950 to-slate-900 bg-grid-pattern text-slate-200">
       <Header />
       <main className="flex-grow min-h-0">
         <SplitLayout

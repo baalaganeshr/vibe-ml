@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { type TrainingResults, type EpochMetric, type Metrics } from '../types';
 import InfoIcon from './icons/InfoIcon';
 
-const finalMetrics: Metrics = { accuracy: 0.87, precision: 0.85, recall: 0.88, f1: 0.86 };
+const finalMetrics: Metrics = { accuracy: 0.87, precision: 0.85, recall: 0.88, f1: 0.86, auc: 0.92 };
 
 const mockResults: Omit<TrainingResults, 'trainingHistory' | 'metrics' | 'hyperparameters'> = {
     featureImportance: [
@@ -23,6 +23,18 @@ const mockResults: Omit<TrainingResults, 'trainingHistory' | 'metrics' | 'hyperp
         { recall: 0.73, precision: 0.88 },
         { recall: 0.88, precision: 0.85 },
         { recall: 1.0, precision: 0.82 },
+    ],
+    rocCurve: [
+        { fpr: 0.0, tpr: 0.0 },
+        { fpr: 0.02, tpr: 0.15 },
+        { fpr: 0.05, tpr: 0.35 },
+        { fpr: 0.08, tpr: 0.55 },
+        { fpr: 0.12, tpr: 0.70 },
+        { fpr: 0.18, tpr: 0.80 },
+        { fpr: 0.25, tpr: 0.85 },
+        { fpr: 0.40, tpr: 0.90 },
+        { fpr: 0.60, tpr: 0.95 },
+        { fpr: 1.0, tpr: 1.0 },
     ],
     confusionMatrix: {
         tp: 440, // True Positives
@@ -137,20 +149,20 @@ const TrainingProgress: React.FC<TrainingProgressProps> = ({ onComplete }) => {
 
   if (isConfiguring) {
     return (
-      <div className="flex flex-col h-full w-full bg-white dark:bg-slate-900 rounded-lg shadow-md p-8 animate-fade-in">
-        <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-200 mb-2">Configure Training</h2>
-        <p className="text-slate-500 dark:text-slate-400 mb-8">Adjust the hyperparameters before starting the training process.</p>
+      <div className="flex flex-col h-full w-full bg-slate-900 border border-slate-800 rounded-lg shadow-xl p-8 animate-fade-in">
+        <h2 className="text-3xl font-bold text-slate-100 mb-2">Configure Training</h2>
+        <p className="text-slate-400 mb-8">Adjust the hyperparameters before starting the training process.</p>
         
-        <div className="space-y-6 flex-grow">
+        <div className="space-y-8 flex-grow">
           {/* Epochs */}
-          <div>
+          <div className="bg-slate-800/50 border border-slate-700/80 p-6 rounded-lg">
             <Tooltip text="An epoch is one complete pass through the entire training dataset. More epochs can lead to better model performance, but too many can cause overfitting.">
-                <label htmlFor="epochs" className="flex justify-between text-sm font-medium text-slate-700 dark:text-slate-300 mb-1 cursor-help">
+                <label htmlFor="epochs" className="flex justify-between text-sm font-medium text-slate-300 mb-1 cursor-help">
                 <span className="flex items-center gap-1.5">Epochs <InfoIcon className="w-4 h-4 text-slate-400" /></span>
-                <span className="font-bold text-emerald-500">{epochs}</span>
+                <span className="font-bold text-emerald-400 text-base">{epochs}</span>
                 </label>
             </Tooltip>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">How many times the model sees the entire dataset.</p>
+            <p className="text-xs text-slate-400 mb-3">How many times the model sees the entire dataset.</p>
             <input
               id="epochs"
               type="range"
@@ -159,19 +171,19 @@ const TrainingProgress: React.FC<TrainingProgressProps> = ({ onComplete }) => {
               step="10"
               value={epochs}
               onChange={(e) => setEpochs(Number(e.target.value))}
-              className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer dark:bg-slate-700 accent-emerald-500"
+              className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
             />
           </div>
 
           {/* Learning Rate */}
-          <div>
+          <div className="bg-slate-800/50 border border-slate-700/80 p-6 rounded-lg">
             <Tooltip text="The learning rate controls how much the model's parameters are adjusted with respect to the loss gradient. A smaller value may lead to more accurate training, but it will take longer.">
-                <label htmlFor="learningRate" className="flex justify-between text-sm font-medium text-slate-700 dark:text-slate-300 mb-1 cursor-help">
+                <label htmlFor="learningRate" className="flex justify-between text-sm font-medium text-slate-300 mb-1 cursor-help">
                 <span className="flex items-center gap-1.5">Learning Rate <InfoIcon className="w-4 h-4 text-slate-400" /></span>
-                <span className="font-bold text-emerald-500">{lrValues[lrIndex]}</span>
+                <span className="font-bold text-emerald-400 text-base">{lrValues[lrIndex]}</span>
                 </label>
             </Tooltip>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">Controls how much to change the model in response to error.</p>
+            <p className="text-xs text-slate-400 mb-3">Controls how much to change the model in response to error.</p>
             <input
               id="learningRate"
               type="range"
@@ -180,19 +192,19 @@ const TrainingProgress: React.FC<TrainingProgressProps> = ({ onComplete }) => {
               step="1"
               value={lrIndex}
               onChange={(e) => setLrIndex(Number(e.target.value))}
-              className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer dark:bg-slate-700 accent-emerald-500"
+              className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
             />
           </div>
 
           {/* Batch Size */}
-          <div>
+          <div className="bg-slate-800/50 border border-slate-700/80 p-6 rounded-lg">
             <Tooltip text="The batch size is the number of training examples utilized in one iteration. A larger batch size can lead to faster training, but may require more memory.">
-                <label htmlFor="batchSize" className="flex justify-between text-sm font-medium text-slate-700 dark:text-slate-300 mb-1 cursor-help">
+                <label htmlFor="batchSize" className="flex justify-between text-sm font-medium text-slate-300 mb-1 cursor-help">
                     <span className="flex items-center gap-1.5">Batch Size <InfoIcon className="w-4 h-4 text-slate-400" /></span>
-                    <span className="font-bold text-emerald-500">{batchSizeValues[batchSizeIndex]}</span>
+                    <span className="font-bold text-emerald-400 text-base">{batchSizeValues[batchSizeIndex]}</span>
                 </label>
             </Tooltip>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">The number of samples processed before the model is updated.</p>
+            <p className="text-xs text-slate-400 mb-3">The number of samples processed before the model is updated.</p>
             <input
               id="batchSize"
               type="range"
@@ -201,14 +213,14 @@ const TrainingProgress: React.FC<TrainingProgressProps> = ({ onComplete }) => {
               step="1"
               value={batchSizeIndex}
               onChange={(e) => setBatchSizeIndex(Number(e.target.value))}
-              className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer dark:bg-slate-700 accent-emerald-500"
+              className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
             />
           </div>
         </div>
 
         <button 
           onClick={() => setIsConfiguring(false)}
-          className="mt-8 w-full px-4 py-3 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-700 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 dark:focus:ring-offset-slate-800"
+          className="mt-8 w-full px-4 py-3 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-700 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 dark:focus:ring-offset-slate-900"
         >
           Start Training
         </button>
@@ -217,16 +229,20 @@ const TrainingProgress: React.FC<TrainingProgressProps> = ({ onComplete }) => {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-full w-full bg-white dark:bg-slate-900 rounded-lg shadow-md p-8 animate-fade-in">
-      <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-200 mb-4">Training Model</h2>
-      <p className="text-slate-500 dark:text-slate-400 mb-8">{stages[stageIndex]}</p>
-      <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-4">
-        <div
-          className="bg-emerald-500 h-4 rounded-full transition-all duration-500 ease-linear"
-          style={{ width: `${progress}%` }}
-        ></div>
-      </div>
-      <p className="text-emerald-500 font-bold text-xl mt-4">{progress}%</p>
+    <div className="relative flex flex-col items-center justify-center h-full w-full bg-slate-900 border border-slate-800 rounded-lg shadow-xl p-8 animate-fade-in overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full bg-grid-pattern opacity-10 z-0"></div>
+        <div className="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-gradient-to-br from-emerald-500/20 via-transparent to-blue-500/20 animate-spin-slow z-0"></div>
+        <div className="z-10 text-center">
+            <h2 className="text-3xl font-bold text-slate-100 mb-4">Training Model</h2>
+            <p className="text-slate-400 mb-8 text-lg">{stages[stageIndex]}</p>
+            <div className="w-full max-w-md mx-auto bg-slate-700/50 rounded-full h-5 border border-slate-600">
+                <div
+                className="bg-gradient-to-r from-emerald-500 to-green-400 h-full rounded-full transition-all duration-500 ease-linear"
+                style={{ width: `${progress}%` }}
+                ></div>
+            </div>
+            <p className="text-emerald-400 font-bold text-2xl mt-4">{progress}%</p>
+        </div>
     </div>
   );
 };

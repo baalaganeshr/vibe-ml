@@ -23,6 +23,7 @@ export interface Metrics {
   precision: number;
   recall: number;
   f1: number;
+  auc: number;
 }
 
 export interface FeatureImportance {
@@ -33,6 +34,11 @@ export interface FeatureImportance {
 export interface PRCPoint {
   recall: number;
   precision: number;
+}
+
+export interface ROCPoint {
+  fpr: number; // False Positive Rate
+  tpr: number; // True Positive Rate
 }
 
 export interface EpochMetric {
@@ -54,6 +60,7 @@ export interface TrainingResults {
   metrics: Metrics;
   featureImportance: FeatureImportance[];
   prCurve: PRCPoint[];
+  rocCurve: ROCPoint[];
   trainingHistory: EpochMetric[];
   confusionMatrix: ConfusionMatrix;
   hyperparameters: {
