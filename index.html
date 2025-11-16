@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vibe ML - Build ML Models by Just Talking</title>
+    <title>ML Buddy - The Conversational ML Platform</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,38 +23,26 @@
 <style>
   body {
     font-family: 'Inter', sans-serif;
+    background-color: #050505;
+    background-image: radial-gradient(circle at top, rgba(255, 255, 255, 0.04) 0%, transparent 40%);
   }
   @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
   @keyframes spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
   }
-  @keyframes subtle-pulse {
-    0%, 100% { transform: scale(1); opacity: 0.8; }
-    50% { transform: scale(1.03); opacity: 1; }
-  }
   .animate-fade-in {
-    animation: fadeIn 0.5s ease-in-out;
+    animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .animate-fade-in-fast {
-    animation: fadeIn 0.2s ease-in-out;
-  }
-  .dark .bg-grid-pattern {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 2rem 2rem;
-  }
-  .animate-spin-slow {
-    animation: spin 20s linear infinite;
-  }
-  .animate-subtle-pulse {
-    animation: subtle-pulse 3s ease-in-out infinite;
+    animation: fadeIn 0.3s ease-out forwards;
   }
 </style>
 </head>
-  <body class="bg-slate-50 dark:bg-slate-950">
+  <body class="bg-[#050505]">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

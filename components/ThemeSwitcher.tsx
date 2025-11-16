@@ -3,11 +3,13 @@ import React, { useEffect } from 'react';
 const ThemeSwitcher: React.FC = () => {
   useEffect(() => {
     // Enforce dark theme
-    document.documentElement.classList.add('dark');
+    if (!document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.add('dark');
+    }
     localStorage.setItem('theme', 'dark');
   }, []);
 
-  // The switcher UI is no longer needed, so we render nothing.
+  // The switcher UI is no longer needed as dark theme is enforced.
   return null;
 };
 

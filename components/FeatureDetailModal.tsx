@@ -1,5 +1,5 @@
 import React from 'react';
-import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, Legend } from 'recharts';
 import { type FeatureImportance } from '../types';
 
 interface ModalProps {
@@ -57,30 +57,31 @@ const FeatureDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, feature }) 
   const distributionData = generateDistributionData(feature.feature);
   const featureTitle = titleCase(feature.feature);
   
-  const tickColor = '#94a3b8'; // slate-400
-  const gridColor = '#334155'; // slate-700
-  const tooltipBackgroundColor = '#1e293b'; // slate-800
-  const tooltipBorderColor = '#334155'; // slate-700
+  const tickColor = '#94a3b8';
+  const tooltipBackgroundColor = '#1C1C1C';
+  const tooltipBorderColor = 'rgba(255, 255, 255, 0.1)';
+  const accentColor = '#3B82F6'; // blue-500
+  const neutralColor = '#64748B'; // slate-500
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 animate-fade-in-fast"
+      className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 animate-fade-in-fast"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
       <div
-        className="bg-white dark:bg-slate-900 rounded-lg shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col m-4"
+        className="bg-[#141414] border border-white/10 rounded-xl w-full max-w-2xl max-h-[80vh] flex flex-col m-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-800">
-          <h3 id="modal-title" className="text-xl font-bold text-slate-800 dark:text-slate-200">
-            Feature Detail: <span className="text-emerald-500">{featureTitle}</span>
+        <div className="flex justify-between items-center p-4 border-b border-white/10 flex-shrink-0">
+          <h3 id="modal-title" className="text-lg font-semibold text-white">
+            Feature: <span className="text-blue-400">{featureTitle}</span>
           </h3>
           <button
             onClick={onClose}
-            className="p-1 rounded-full text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="p-1 rounded-full text-slate-400 hover:bg-white/10"
             aria-label="Close"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -91,41 +92,31 @@ const FeatureDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, feature }) 
 
         <div className="overflow-y-auto p-6 space-y-6">
           <div>
-            <p className="text-sm text-slate-500 dark:text-slate-400">Importance Score</p>
-            <p className="text-2xl font-bold text-slate-800 dark:text-slate-200">{(feature.importance * 100).toFixed(2)}%</p>
+            <p className="text-sm text-slate-400">Importance Score</p>
+            <p className="text-2xl font-bold text-white">{(feature.importance * 100).toFixed(2)}%</p>
           </div>
           <div>
-            <h4 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-2">Value Distribution by Outcome</h4>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">This chart shows the distribution of values for this feature, separated by whether the customer churned or not. This helps visualize why the feature is predictive.</p>
+            <h4 className="text-lg font-semibold text-white mb-2">Value Distribution</h4>
+            <p className="text-sm text-slate-400 mb-4">Distribution of values for this feature, grouped by churn outcome.</p>
             <div style={{ width: '100%', height: 300 }}>
               <ResponsiveContainer>
-                <AreaChart data={distributionData} margin={{ top: 5, right: 20, left: -10, bottom: 20 }}>
-                  <defs>
-                    <linearGradient id="colorChurn" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#ef4444" stopOpacity={0.8}/>
-                      <stop offset="95%" stopColor="#ef4444" stopOpacity={0}/>
-                    </linearGradient>
-                    <linearGradient id="colorNoChurn" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.8}/>
-                      <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
-                  <XAxis dataKey="value" tick={{ fill: tickColor, fontSize: 12 }} label={{ value: `Value of ${featureTitle}`, position: 'insideBottom', offset: -15, fill: tickColor, fontSize: 12 }} />
-                  <YAxis tick={{ fill: tickColor, fontSize: 12 }} label={{ value: 'Density', angle: -90, position: 'insideLeft', fill: tickColor, fontSize: 12, dx: -5 }}/>
+                <AreaChart data={distributionData} margin={{ top: 5, right: 20, left: -20, bottom: 20 }}>
+                  <XAxis dataKey="value" tick={{ fill: tickColor, fontSize: 12 }} label={{ value: `Value of ${featureTitle}`, position: 'insideBottom', offset: -15, fill: tickColor, fontSize: 12 }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fill: tickColor, fontSize: 12 }} axisLine={false} tickLine={false} />
                   <Tooltip
                     contentStyle={{
                         backgroundColor: tooltipBackgroundColor,
                         borderColor: tooltipBorderColor,
                         color: tickColor,
+                        borderRadius: '0.5rem',
                         fontSize: '12px',
                         padding: '5px'
                     }}
                     formatter={(value: number, name: string) => [value.toFixed(2), name === 'churn' ? 'Churned' : 'Not Churned']}
                   />
                   <Legend wrapperStyle={{ color: tickColor }} formatter={(value) => value === 'churn' ? 'Churned' : 'Not Churned'} />
-                  <Area type="monotone" dataKey="churn" stroke="#ef4444" fillOpacity={1} fill="url(#colorChurn)" name="Churned"/>
-                  <Area type="monotone" dataKey="noChurn" stroke="#10b981" fillOpacity={1} fill="url(#colorNoChurn)" name="Not Churned"/>
+                  <Area type="monotone" dataKey="churn" stroke={accentColor} fill={accentColor} fillOpacity={0.2} name="Churned"/>
+                  <Area type="monotone" dataKey="noChurn" stroke={neutralColor} fill={neutralColor} fillOpacity={0.2} name="Not Churned"/>
                 </AreaChart>
               </ResponsiveContainer>
             </div>

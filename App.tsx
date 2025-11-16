@@ -1,3 +1,4 @@
+
 import React, { useState, useCallback, useEffect } from 'react';
 import SplitLayout from './components/SplitLayout';
 import ChatPanel from './components/ChatPanel';
@@ -6,43 +7,41 @@ import Header from './components/Header';
 import { getChatStream } from './services/geminiService';
 import { Sender, PanelState, type Message, type Dataset, type TrainingResults } from './types';
 
-const loadInitialState = () => {
+interface AppState {
+  messages: Message[];
+  panelState: PanelState;
+  dataset: Dataset | null;
+  targetVariable: string | null;
+  trainingResults: TrainingResults | null;
+}
+
+const loadInitialState = (): AppState => {
   try {
-    const serializedState = localStorage.getItem('vibe-ml-state');
+    const serializedState = localStorage.getItem('ml-buddy-state');
     if (serializedState === null) {
-      // Return default state if nothing is stored
       return {
-        messages: [{
-          id: '1',
-          sender: Sender.AI,
-          text: "Hi! I'm your ML assistant. Upload a CSV file to get started.",
-          timestamp: new Date().toISOString(),
-        }],
+        messages: [],
         panelState: PanelState.Upload,
         dataset: null,
+        targetVariable: null,
         trainingResults: null,
       };
     }
     const state = JSON.parse(serializedState);
-    // Validate and provide defaults for parts of the state that might be missing
     return {
       messages: state.messages || [],
       panelState: state.panelState || PanelState.Upload,
       dataset: state.dataset || null,
+      targetVariable: state.targetVariable || null,
       trainingResults: state.trainingResults || null,
     };
   } catch (err) {
     console.error("Error loading state from localStorage:", err);
-    // Return default state on error
     return {
-      messages: [{
-        id: '1',
-        sender: Sender.AI,
-        text: "Hi! I'm your ML assistant. Upload a CSV file to get started.",
-        timestamp: new Date().toISOString(),
-      }],
+      messages: [],
       panelState: PanelState.Upload,
       dataset: null,
+      targetVariable: null,
       trainingResults: null,
     };
   }
@@ -51,50 +50,42 @@ const loadInitialState = () => {
 const initialState = loadInitialState();
 
 const App: React.FC = () => {
-  const getInitialMessages = (): Message[] => {
-    if (initialState.dataset) {
-      return [{
-        id: '1',
-        sender: Sender.AI,
-        text: `Welcome back! I see you have \`${initialState.dataset.filename}\` loaded. What would you like to do with it? For example, you can ask me to "predict customer churn".`,
-        timestamp: new Date().toISOString(),
-      }];
-    }
-    // loadInitialState already provides a default initial message
-    return initialState.messages;
-  };
-
-  const [messages, setMessages] = useState<Message[]>(getInitialMessages());
+  const [messages, setMessages] = useState<Message[]>(initialState.messages);
   const [panelState, setPanelState] = useState<PanelState>(initialState.panelState);
   const [dataset, setDataset] = useState<Dataset | null>(initialState.dataset);
+  const [targetVariable, setTargetVariable] = useState<string | null>(initialState.targetVariable);
   const [trainingResults, setTrainingResults] = useState<TrainingResults | null>(initialState.trainingResults);
   const [isStreaming, setIsStreaming] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   
-  // Effect to save app state to localStorage
   useEffect(() => {
     try {
       const stateToSave = {
         messages,
         panelState,
         dataset,
+        targetVariable,
         trainingResults,
       };
       const serializedState = JSON.stringify(stateToSave);
-      localStorage.setItem('vibe-ml-state', serializedState);
+      localStorage.setItem('ml-buddy-state', serializedState);
     } catch (err) {
       console.error("Error saving state to localStorage:", err);
     }
-  }, [messages, panelState, dataset, trainingResults]);
+  }, [messages, panelState, dataset, targetVariable, trainingResults]);
   
+  const handleChatScroll = useCallback((isPanelScrolled: boolean) => {
+    setIsScrolled(isPanelScrolled);
+  }, []);
+
   const handleSendMessage = useCallback(async (text: string) => {
     const userMessage: Message = {
       id: `user-${Date.now()}`,
       sender: Sender.User,
       text,
-      timestamp: new Date().toISOString(),
     };
 
-    const historyForApi = [...messages]; // History before new messages
+    const historyForApi = [...messages];
     
     setIsStreaming(true);
 
@@ -102,29 +93,42 @@ const App: React.FC = () => {
       id: `ai-${Date.now()}`,
       sender: Sender.AI,
       text: '',
-      timestamp: new Date().toISOString(),
     };
     setMessages([...messages, userMessage, aiMessage]);
 
     try {
+      let currentAiText = '';
       const stream = getChatStream(text, historyForApi, dataset !== null);
       for await (const chunk of stream) {
-        // Use functional update here to avoid race conditions with other state updaters
-        setMessages(prev =>
-          prev.map(msg =>
-            msg.id === aiMessage.id ? { ...msg, text: msg.text + chunk } : msg
-          )
-        );
+        if (chunk.text) {
+          currentAiText += chunk.text;
+          setMessages(prev =>
+            prev.map(msg =>
+              msg.id === aiMessage.id ? { ...msg, text: currentAiText } : msg
+            )
+          );
+        }
         
-        if (chunk.includes("I'll train a model")) {
-            setPanelState(PanelState.Training);
+        if (chunk.functionCall?.name === 'startTraining') {
+          const target = chunk.functionCall.args.targetVariable;
+          setTargetVariable(target);
+          const trainingMessageText = `Alright, I'll train a model to predict \`${target}\`.`;
+          setMessages(prev =>
+            prev.map(msg =>
+              msg.id === aiMessage.id ? { ...msg, text: trainingMessageText } : msg
+            )
+          );
+          setPanelState(PanelState.Training);
+          // End the stream processing here as the function call is the final action
+          break;
         }
       }
     } catch (error) {
       console.error('Error streaming response:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Sorry, something went wrong.';
       setMessages(prev =>
         prev.map(msg =>
-          msg.id === aiMessage.id ? { ...msg, text: 'Sorry, something went wrong.' } : msg
+          msg.id === aiMessage.id ? { ...msg, text: errorMessage, isError: true } : msg
         )
       );
     } finally {
@@ -133,12 +137,11 @@ const App: React.FC = () => {
   }, [messages, dataset]);
 
   const handleFileUpload = useCallback((file: File) => {
-    // In a real app, you would parse the CSV properly. Here we mock it.
     const reader = new FileReader();
     reader.onload = (e) => {
       const text = e.target?.result as string;
       const lines = text.split('\n');
-      const headers = lines[0].split(',');
+      const headers = lines[0].split(',').map(h => h.trim());
       const previewData = lines.slice(1, 11).map(line => line.split(','));
 
       const newDataset: Dataset = {
@@ -149,14 +152,15 @@ const App: React.FC = () => {
       };
       setDataset(newDataset);
       setPanelState(PanelState.Preview);
+      setTargetVariable(null);
+      setTrainingResults(null);
 
-      const fileInfoMessage = `I see you have uploaded \`${file.name}\`. It has ${newDataset.rows} rows and ${newDataset.columns.length} columns: ${newDataset.columns.slice(0, 5).join(', ')}... What would you like to predict?`;
+      const fileInfoMessage = `Loaded \`${file.name}\`. What do you want to predict? For example: "churn".`;
       
        const aiMessage: Message = {
         id: `ai-${Date.now()}`,
         sender: Sender.AI,
         text: fileInfoMessage,
-        timestamp: new Date().toISOString(),
       };
       setMessages(prev => [...prev, aiMessage]);
     };
@@ -167,21 +171,18 @@ const App: React.FC = () => {
     setTrainingResults(results);
     setPanelState(PanelState.Results);
     
-    const resultsMessage = `Done! Your model achieved ${Math.round(results.metrics.accuracy * 100)}% accuracy. Here are the results.`;
+    const resultsMessage = `Model training complete. Accuracy: ${(results.metrics.accuracy * 100).toFixed(1)}%. The full report is ready.`;
     const aiMessage: Message = {
       id: `ai-${Date.now()}`,
       sender: Sender.AI,
       text: resultsMessage,
-      timestamp: new Date().toISOString(),
     };
     setMessages(prev => [...prev, aiMessage]);
   }, []);
 
-  const showSuggestions = !dataset && messages.filter(m => m.sender === Sender.User).length === 0;
-
   return (
-    <div className="h-screen w-screen flex flex-col bg-gradient-to-br from-slate-950 to-slate-900 bg-grid-pattern text-slate-200">
-      <Header />
+    <div className="h-screen w-screen flex flex-col bg-transparent text-slate-200 overflow-hidden">
+      <Header isScrolled={isScrolled} />
       <main className="flex-grow min-h-0">
         <SplitLayout
           left={
@@ -190,7 +191,8 @@ const App: React.FC = () => {
               onSendMessage={handleSendMessage}
               onFileUpload={handleFileUpload}
               isStreaming={isStreaming}
-              showSuggestions={showSuggestions}
+              hasDataset={!!dataset}
+              onChatScroll={handleChatScroll}
             />
           }
           right={
@@ -199,6 +201,7 @@ const App: React.FC = () => {
               dataset={dataset}
               results={trainingResults}
               onTrainingComplete={handleTrainingComplete}
+              targetVariable={targetVariable}
             />
           }
         />

@@ -1,5 +1,5 @@
 {
-  "name": "Vibe ML",
-  "description": "A conversational machine learning platform where users can build, train, and deploy ML models through natural language chat. No code required.",
+  "name": "ML Buddy",
+  "description": "Your conversational buddy for building production-ready ML models. No code required.",
   "requestFramePermissions": []
 }

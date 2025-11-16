@@ -8,7 +8,7 @@ export interface Message {
   id: string;
   sender: Sender;
   text: string;
-  timestamp: string;
+  isError?: boolean;
 }
 
 export interface Dataset {
@@ -76,4 +76,12 @@ export enum PanelState {
   Preview = 'preview',
   Training = 'training',
   Results = 'results',
+}
+
+export interface GeminiStreamChunk {
+  text?: string;
+  functionCall?: {
+    name: string;
+    args: any;
+  };
 }

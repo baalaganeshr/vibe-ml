@@ -1,36 +1,36 @@
 import React from 'react';
 
 const suggestions = [
-  'Predict customer churn',
-  'Forecast sales',
-  'Score leads',
+  { 
+    title: 'Predict customer churn', 
+    prompt: 'Predict which customers are likely to cancel their service.'
+  },
+  { 
+    title: 'Forecast sales', 
+    prompt: 'Forecast future sales based on historical data.'
+  },
+  { 
+    title: 'Score leads', 
+    prompt: 'Score leads to find which are most likely to convert.'
+  },
 ];
 
-interface SuggestionChipsProps {
+interface ExampleUseCasesProps {
   onSendMessage: (text: string) => void;
 }
 
-const SuggestionChips: React.FC<SuggestionChipsProps> = ({ onSendMessage }) => {
-  
-  const handleSendSuggestion = (text: string) => {
-    const fullPrompts: { [key: string]: string } = {
-        'Predict customer churn': 'Churn Prediction: Predict which customers are likely to cancel a service.',
-        'Forecast sales': 'Forecast future sales based on historical data.',
-        'Score leads': 'Identify which leads are most likely to convert.',
-    };
-    onSendMessage(fullPrompts[text] || text);
-  }
-
+const ExampleUseCases: React.FC<ExampleUseCasesProps> = ({ onSendMessage }) => {
   return (
-    <div className="px-4 pb-2 animate-fade-in">
-      <div className="flex flex-wrap gap-2">
-        {suggestions.map((suggestion, index) => (
+    <div className="px-4 sm:px-8 pb-4 sm:pb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
+      <p className="text-sm text-slate-400 mb-4">Or, try an example:</p>
+      <div className="flex flex-wrap gap-3">
+        {suggestions.map((s) => (
           <button
-            key={index}
-            onClick={() => handleSendSuggestion(suggestion)}
-            className="px-4 py-2 bg-slate-800 border border-slate-700 text-sm text-slate-300 rounded-full hover:bg-slate-700 hover:border-emerald-500 hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            key={s.title}
+            onClick={() => onSendMessage(s.prompt)}
+            className="group bg-white/5 border border-transparent rounded-lg px-4 py-2 hover:bg-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer text-left text-slate-300 text-sm"
           >
-            {suggestion}
+            {s.title}
           </button>
         ))}
       </div>
@@ -38,4 +38,4 @@ const SuggestionChips: React.FC<SuggestionChipsProps> = ({ onSendMessage }) => {
   );
 };
 
-export default SuggestionChips;
+export default ExampleUseCases;

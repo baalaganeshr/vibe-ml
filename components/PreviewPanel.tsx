@@ -10,6 +10,7 @@ interface PreviewPanelProps {
   dataset: Dataset | null;
   results: TrainingResults | null;
   onTrainingComplete: (results: TrainingResults) => void;
+  targetVariable: string | null;
 }
 
 const PreviewPanel: React.FC<PreviewPanelProps> = ({
@@ -17,13 +18,14 @@ const PreviewPanel: React.FC<PreviewPanelProps> = ({
   dataset,
   results,
   onTrainingComplete,
+  targetVariable,
 }) => {
   const renderContent = () => {
     switch (state) {
       case PanelState.Preview:
         return dataset ? <DatasetPreview dataset={dataset} /> : <FileUploadPrompt />;
       case PanelState.Training:
-        return <TrainingProgress onComplete={onTrainingComplete} />;
+        return <TrainingProgress onComplete={onTrainingComplete} dataset={dataset} targetVariable={targetVariable} />;
       case PanelState.Results:
         return results ? <ResultsPanel results={results} /> : <p>No results yet.</p>;
       case PanelState.Upload:
@@ -33,7 +35,7 @@ const PreviewPanel: React.FC<PreviewPanelProps> = ({
   };
 
   return (
-    <div className="h-full w-full bg-transparent p-6 overflow-y-auto">
+    <div className="h-full w-full bg-transparent p-4 sm:p-6 overflow-y-auto">
       {renderContent()}
     </div>
   );

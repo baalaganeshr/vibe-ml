@@ -1,25 +1,38 @@
 import React, { useRef, useEffect } from 'react';
 import ChatMessage from './ChatMessage';
 import ChatInput from './ChatInput';
-import SuggestionChips from './SuggestionChips';
+import ExampleUseCases from './SuggestionChips';
 import { type Message } from '../types';
+import MLBuddyIcon from './icons/MLBuddyIcon';
 
 interface ChatPanelProps {
   messages: Message[];
   onSendMessage: (text: string) => void;
   onFileUpload: (file: File) => void;
   isStreaming: boolean;
-  showSuggestions: boolean;
+  hasDataset: boolean;
+  onChatScroll: (isScrolled: boolean) => void;
 }
+
+const WelcomeCard: React.FC = () => (
+    <div className="text-center p-8 animate-fade-in">
+        <MLBuddyIcon className="w-12 h-12 text-white/80 mx-auto mb-6"/>
+        <h1 className="text-white text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Welcome to ML Buddy</h1>
+        <p className="text-slate-400 max-w-xs sm:max-w-sm mx-auto">Describe your goal or upload a CSV to begin building your model.</p>
+    </div>
+);
 
 const ChatPanel: React.FC<ChatPanelProps> = ({
   messages,
   onSendMessage,
   onFileUpload,
   isStreaming,
-  showSuggestions,
+  hasDataset,
+  onChatScroll,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const isScrolledRef = useRef<boolean | null>(null);
+  const showWelcome = messages.length === 0 && !hasDataset;
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -27,16 +40,39 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
     }
   }, [messages]);
 
+  useEffect(() => {
+    const scrollElement = scrollRef.current;
+    if (!scrollElement) return;
+
+    const handleScroll = () => {
+      const isCurrentlyScrolled = scrollElement.scrollTop > 10;
+      if (isCurrentlyScrolled !== isScrolledRef.current) {
+        isScrolledRef.current = isCurrentlyScrolled;
+        onChatScroll(isCurrentlyScrolled);
+      }
+    };
+    
+    scrollElement.addEventListener('scroll', handleScroll, { passive: true });
+    
+    // Check initial scroll position in case of re-render
+    handleScroll();
+
+    return () => {
+      scrollElement.removeEventListener('scroll', handleScroll);
+    };
+  }, [onChatScroll]);
+
   return (
-    <div className="flex h-full flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-6">
+    <div className="flex h-full flex-col bg-transparent">
+      <div ref={scrollRef} className={`flex-1 overflow-y-auto p-4 sm:p-8 space-y-6 sm:space-y-8 ${showWelcome ? 'flex flex-col justify-center' : ''}`}>
+        {showWelcome && <WelcomeCard />}
         {messages.map((msg, index) => (
-          <ChatMessage key={msg.id} message={msg} isStreaming={isStreaming && index === messages.length - 1} />
+          <ChatMessage key={msg.id} message={msg} isStreaming={isStreaming && index === messages.length - 1} style={{ animationDelay: `${Math.min(index * 100, 500)}ms` }} />
         ))}
       </div>
-      {showSuggestions && <SuggestionChips onSendMessage={onSendMessage} />}
-      <div className="border-t border-slate-200 dark:border-slate-800 p-4">
-        <ChatInput onSendMessage={onSendMessage} onFileUpload={onFileUpload} isStreaming={isStreaming} />
+      {!hasDataset && messages.length === 0 && <ExampleUseCases onSendMessage={onSendMessage} />}
+      <div className="border-t border-white/5 p-4 bg-black/10">
+        <ChatInput onSendMessage={onSendMessage} onFileUpload={onFileUpload} isStreaming={isStreaming} hasDataset={hasDataset} />
       </div>
     </div>
   );

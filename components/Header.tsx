@@ -1,17 +1,23 @@
 import React from 'react';
-import ThemeSwitcher from './ThemeSwitcher';
-import VibeIcon from './icons/VibeIcon';
+import MLBuddyIcon from './icons/MLBuddyIcon';
 
-const Header: React.FC = () => {
+interface HeaderProps {
+  isScrolled: boolean;
+}
+
+const Header: React.FC<HeaderProps> = ({ isScrolled }) => {
   return (
-    <header className="flex items-center justify-between p-4 bg-slate-900/80 backdrop-blur-sm border-b border-slate-800 flex-shrink-0 z-10">
+    <header
+      className={`sticky top-0 z-30 flex h-16 flex-shrink-0 items-center justify-between px-4 sm:px-6 lg:px-8 transition-all duration-300 ease-in-out ${
+        isScrolled
+          ? 'border-b border-white/10 bg-black/50 backdrop-blur-sm'
+          : 'border-b border-transparent bg-transparent'
+      }`}
+    >
       <div className="flex items-center gap-3">
-        <VibeIcon className="w-7 h-7 text-emerald-500" />
-        <h1 className="text-xl font-bold text-slate-200">
-          Vibe ML
-        </h1>
+        <MLBuddyIcon className="w-6 h-6 text-white" />
+        <h1 className="text-lg font-semibold text-white tracking-tight">ML Buddy</h1>
       </div>
-      <ThemeSwitcher />
     </header>
   );
 };
