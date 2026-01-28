@@ -202,6 +202,7 @@ const App: React.FC = () => {
               results={trainingResults}
               onTrainingComplete={handleTrainingComplete}
               targetVariable={targetVariable}
+              onFileUpload={handleFileUpload}
             />
           }
         />
