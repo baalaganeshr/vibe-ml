@@ -14,6 +14,20 @@ const BlinkingCursor: React.FC = () => (
     <span className="inline-block w-0.5 h-5 bg-slate-400 animate-pulse ml-1 translate-y-0.5"></span>
 );
 
+const formatMessageText = (text: string) => {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code key={index} className="bg-black/20 rounded px-1.5 py-0.5 font-mono text-sm border border-white/10 mx-0.5">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={index}>{part}</span>;
+  });
+};
+
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }) => {
   const isUser = message.sender === Sender.User;
   const isError = message.isError ?? false;
@@ -48,7 +62,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
               </div>
           )}
           <p className="whitespace-pre-wrap break-words">
-            {message.text}
+            {formatMessageText(message.text)}
             {isStreaming && !isError && <BlinkingCursor />}
           </p>
         </div>
