@@ -10,13 +10,13 @@ const UploadCloudIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 const FileUploadPrompt: React.FC = () => {
   return (
     <div className="flex flex-col items-center justify-center h-full w-full p-4 text-center animate-fade-in">
-        <div className="border-2 border-dashed border-slate-700 hover:border-blue-500/50 transition-colors duration-300 rounded-2xl p-8 sm:p-12 w-full max-w-lg">
-            <div className="w-16 h-16 mb-6 flex items-center justify-center mx-auto text-slate-500">
-                <UploadCloudIcon />
+        <div className="group border-2 border-dashed border-neutral-800 hover:border-indigo-500/30 hover:bg-neutral-900/30 transition-all duration-300 rounded-3xl p-8 sm:p-12 w-full max-w-lg flex flex-col items-center">
+            <div className="w-20 h-20 mb-6 flex items-center justify-center rounded-2xl bg-neutral-900 ring-1 ring-white/5 group-hover:scale-110 transition-transform duration-300">
+                <UploadCloudIcon className="w-10 h-10 text-neutral-500 group-hover:text-indigo-400 transition-colors" />
             </div>
-            <h2 className="text-white text-xl sm:text-2xl font-semibold mb-2">Upload your dataset</h2>
-            <p className="text-slate-500 text-sm sm:text-base text-center max-w-md mx-auto">
-                Drag and drop or click to select a CSV file to get started.
+            <h2 className="text-zinc-100 text-xl sm:text-2xl font-semibold mb-3 tracking-tight">Upload your dataset</h2>
+            <p className="text-neutral-500 text-sm sm:text-base text-center max-w-md mx-auto leading-relaxed">
+                Start by uploading a CSV file in the chat panel to begin your analysis.
             </p>
         </div>
     </div>

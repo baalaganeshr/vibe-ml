@@ -23,9 +23,27 @@
 <style>
   body {
     font-family: 'Inter', sans-serif;
-    background-color: #050505;
-    background-image: radial-gradient(circle at top, rgba(255, 255, 255, 0.04) 0%, transparent 40%);
+    background-color: #0a0a0a; /* neutral-950 */
+    background-image: radial-gradient(circle at top center, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+    color: #e5e5e5;
   }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3f3f46; /* zinc-700 */
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #52525b; /* zinc-600 */
+  }
+
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px) scale(0.98); }
     to { opacity: 1; transform: translateY(0) scale(1); }
@@ -42,7 +60,7 @@
   }
 </style>
 </head>
-  <body class="bg-[#050505]">
+  <body class="bg-[#0a0a0a] antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
