@@ -15,10 +15,17 @@ interface ChatPanelProps {
 }
 
 const WelcomeCard: React.FC = () => (
-    <div className="text-center p-8 animate-fade-in">
-        <MLBuddyIcon className="w-12 h-12 text-white/80 mx-auto mb-6"/>
-        <h1 className="text-white text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Welcome to ML Buddy</h1>
-        <p className="text-slate-400 max-w-xs sm:max-w-sm mx-auto">Describe your goal or upload a CSV to begin building your model.</p>
+    <div className="text-center p-8 animate-fade-in flex flex-col items-center">
+        <div className="w-20 h-20 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-3xl flex items-center justify-center mb-8 ring-1 ring-white/10 shadow-2xl shadow-indigo-500/10">
+          <MLBuddyIcon className="w-10 h-10 text-indigo-400"/>
+        </div>
+        <h1 className="text-transparent bg-clip-text bg-gradient-to-r from-white via-indigo-100 to-indigo-200 text-4xl sm:text-5xl font-bold mb-4 tracking-tight drop-shadow-sm">
+          ML Buddy
+        </h1>
+        <p className="text-neutral-400 text-lg max-w-md mx-auto leading-relaxed">
+          Your AI companion for data analysis. <br className="hidden sm:block"/>
+          Describe your goal or upload a CSV to begin.
+        </p>
     </div>
 );
 
@@ -71,7 +78,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
         ))}
       </div>
       {!hasDataset && messages.length === 0 && <ExampleUseCases onSendMessage={onSendMessage} />}
-      <div className="border-t border-white/5 p-4 bg-black/10">
+      <div className="border-t border-neutral-800 p-4 sm:p-6 bg-neutral-900/30 backdrop-blur-md">
         <ChatInput onSendMessage={onSendMessage} onFileUpload={onFileUpload} isStreaming={isStreaming} hasDataset={hasDataset} />
       </div>
     </div>
