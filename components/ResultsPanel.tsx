@@ -50,9 +50,13 @@ const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }>
     </div>
 );
 
-const TabButton: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({ active, onClick, children }) => (
+const TabButton: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode; id?: string; ariaControls?: string }> = ({ active, onClick, children, id, ariaControls }) => (
     <button
+        id={id}
         onClick={onClick}
+        role="tab"
+        aria-selected={active}
+        aria-controls={ariaControls}
         className={`px-4 py-2 text-sm font-medium transition-colors relative ${
             active ? 'text-white' : 'text-slate-400 hover:text-white'
         }`}
@@ -238,13 +242,19 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
         <p className="text-slate-400 max-w-2xl mx-auto">An overview of your model's performance and characteristics.</p>
       </section>
       
-      <div className="flex items-center justify-center space-x-2 border-b border-white/10">
-        <TabButton active={activeTab === 'summary'} onClick={() => setActiveTab('summary')}>Summary</TabButton>
-        <TabButton active={activeTab === 'performance'} onClick={() => setActiveTab('performance')}>Performance</TabButton>
-        <TabButton active={activeTab === 'training'} onClick={() => setActiveTab('training')}>Training</TabButton>
+      <div className="flex items-center justify-center space-x-2 border-b border-white/10" role="tablist" aria-label="Model results views">
+        <TabButton id="tab-summary" ariaControls="panel-summary" active={activeTab === 'summary'} onClick={() => setActiveTab('summary')}>Summary</TabButton>
+        <TabButton id="tab-performance" ariaControls="panel-performance" active={activeTab === 'performance'} onClick={() => setActiveTab('performance')}>Performance</TabButton>
+        <TabButton id="tab-training" ariaControls="panel-training" active={activeTab === 'training'} onClick={() => setActiveTab('training')}>Training</TabButton>
       </div>
 
-      <div className="pt-4">
+      <div
+        className="pt-4"
+        role="tabpanel"
+        id={`panel-${activeTab}`}
+        aria-labelledby={`tab-${activeTab}`}
+        tabIndex={0}
+      >
         {renderContent()}
       </div>
 
