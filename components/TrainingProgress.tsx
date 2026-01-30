@@ -21,7 +21,7 @@ interface TrainingProgressProps {
 const MLBuddySpinner: React.FC = () => (
     <div className="relative w-16 h-16">
         <div className="absolute inset-0 border-2 border-slate-700 rounded-full"></div>
-        <div className="absolute inset-0 border-2 border-t-blue-500 border-l-blue-500 border-b-blue-500/20 border-r-blue-500/20 rounded-full animate-spin"></div>
+        <div className="absolute inset-0 border-2 border-t-indigo-500 border-l-indigo-500 border-b-indigo-500/20 border-r-indigo-500/20 rounded-full animate-spin"></div>
         <MLBuddyIcon className="absolute inset-0 m-auto w-6 h-6 text-slate-400" />
     </div>
 );
@@ -109,7 +109,7 @@ const TrainingProgress: React.FC<TrainingProgressProps> = ({ onComplete, dataset
         
         <div className="w-full max-w-md">
             <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
-                <div className="bg-gradient-to-r from-blue-500 to-blue-400 h-2 rounded-full" style={{width: `${progress}%`, transition: 'width 0.15s ease-in-out'}}></div>
+                <div className="bg-gradient-to-r from-indigo-500 to-indigo-400 h-2 rounded-full" style={{width: `${progress}%`, transition: 'width 0.15s ease-in-out'}}></div>
             </div>
         </div>
     </div>
