@@ -60,7 +60,7 @@ const FeatureDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, feature }) 
   const tickColor = '#94a3b8';
   const tooltipBackgroundColor = '#1C1C1C';
   const tooltipBorderColor = 'rgba(255, 255, 255, 0.1)';
-  const accentColor = '#3B82F6'; // blue-500
+  const accentColor = '#6366f1'; // indigo-500
   const neutralColor = '#64748B'; // slate-500
 
   return (
@@ -77,7 +77,7 @@ const FeatureDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, feature }) 
       >
         <div className="flex justify-between items-center p-4 border-b border-white/10 flex-shrink-0">
           <h3 id="modal-title" className="text-lg font-semibold text-white">
-            Feature: <span className="text-blue-400">{featureTitle}</span>
+            Feature: <span className="text-indigo-400">{featureTitle}</span>
           </h3>
           <button
             onClick={onClose}

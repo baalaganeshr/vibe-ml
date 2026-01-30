@@ -58,7 +58,7 @@ const TabButton: React.FC<{ active: boolean; onClick: () => void; children: Reac
         }`}
     >
         {children}
-        {active && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full"></div>}
+        {active && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-500 rounded-full"></div>}
     </button>
 );
 
@@ -79,7 +79,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
   const tickColor = '#94a3b8'; // slate-400
   const tooltipBackgroundColor = '#1C1C1C';
   const tooltipBorderColor = 'rgba(255, 255, 255, 0.1)';
-  const accentColor = '#3B82F6'; // blue-500
+  const accentColor = '#6366f1'; // indigo-500
 
   const handleFeatureClick = (data: any) => {
     setSelectedFeature(data.payload);
