@@ -23,8 +23,11 @@
 <style>
   body {
     font-family: 'Inter', sans-serif;
-    background-color: #050505;
-    background-image: radial-gradient(circle at top, rgba(255, 255, 255, 0.04) 0%, transparent 40%);
+    background-color: #09090b; /* Zinc 950 */
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 30%);
+    background-attachment: fixed;
   }
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px) scale(0.98); }
@@ -42,7 +45,7 @@
   }
 </style>
 </head>
-  <body class="bg-[#050505]">
+  <body class="bg-zinc-950 text-slate-200 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

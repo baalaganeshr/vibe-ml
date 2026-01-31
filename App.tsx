@@ -181,9 +181,9 @@ const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-transparent text-slate-200 overflow-hidden">
+    <div className="h-screen w-screen flex flex-col overflow-hidden bg-transparent">
       <Header isScrolled={isScrolled} />
-      <main className="flex-grow min-h-0">
+      <main className="flex-grow min-h-0 flex flex-col">
         <SplitLayout
           left={
             <ChatPanel
