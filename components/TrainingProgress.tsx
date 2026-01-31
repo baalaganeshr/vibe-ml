@@ -19,7 +19,7 @@ interface TrainingProgressProps {
 }
 
 const MLBuddySpinner: React.FC = () => (
-    <div className="relative w-16 h-16">
+    <div className="relative w-16 h-16" aria-hidden="true">
         <div className="absolute inset-0 border-2 border-slate-700 rounded-full"></div>
         <div className="absolute inset-0 border-2 border-t-blue-500 border-l-blue-500 border-b-blue-500/20 border-r-blue-500/20 rounded-full animate-spin"></div>
         <MLBuddyIcon className="absolute inset-0 m-auto w-6 h-6 text-slate-400" />
@@ -100,14 +100,21 @@ const TrainingProgress: React.FC<TrainingProgressProps> = ({ onComplete, dataset
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-full w-full p-8 animate-fade-in">
+    <div className="flex flex-col items-center justify-center h-full w-full p-8 animate-fade-in" role="status" aria-label="Model training progress">
         <div className="mb-6">
             <MLBuddySpinner />
         </div>
         <h2 className="text-2xl font-semibold text-white mb-2">Building your model...</h2>
-        <p className="text-slate-400 mb-8">{stages[stageIndex]?.name || "Finalizing..."}</p>
+        <p className="text-slate-400 mb-8" aria-live="polite">{stages[stageIndex]?.name || "Finalizing..."}</p>
         
-        <div className="w-full max-w-md">
+        <div
+            className="w-full max-w-md"
+            role="progressbar"
+            aria-valuenow={Math.round(progress)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Training progress"
+        >
             <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
                 <div className="bg-gradient-to-r from-blue-500 to-blue-400 h-2 rounded-full" style={{width: `${progress}%`, transition: 'width 0.15s ease-in-out'}}></div>
             </div>

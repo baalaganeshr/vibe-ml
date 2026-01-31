@@ -164,12 +164,19 @@ const FileUploadModal: React.FC<ModalProps> = ({ isOpen, onClose, file, onUpload
             </div>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-6" role="status" aria-live="polite">
             <div className="flex justify-between items-center text-sm mb-2">
               <span className={`font-medium ${textColor}`}>{text}</span>
               <span className="text-slate-400">{Math.round(progress)}%</span>
             </div>
-            <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
+            <div
+              className="w-full bg-white/10 rounded-full h-2 overflow-hidden"
+              role="progressbar"
+              aria-valuenow={Math.round(progress)}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Upload progress"
+            >
               <div
                 className={`h-2 rounded-full transition-all duration-200 ease-linear ${barColor}`}
                 style={{ width: `${progress}%` }}
