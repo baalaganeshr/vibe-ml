@@ -8,15 +8,17 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ isScrolled }) => {
   return (
     <header
-      className={`sticky top-0 z-30 flex h-16 flex-shrink-0 items-center justify-between px-4 sm:px-6 lg:px-8 transition-all duration-300 ease-in-out ${
+      className={`sticky top-0 z-30 flex h-14 flex-shrink-0 items-center justify-between px-4 sm:px-6 lg:px-8 transition-all duration-500 ease-out border-b ${
         isScrolled
-          ? 'border-b border-white/10 bg-black/50 backdrop-blur-sm'
-          : 'border-b border-transparent bg-transparent'
+          ? 'border-white/[0.08] bg-zinc-950/80 backdrop-blur-md shadow-sm'
+          : 'border-transparent bg-transparent'
       }`}
     >
       <div className="flex items-center gap-3">
-        <MLBuddyIcon className="w-6 h-6 text-white" />
-        <h1 className="text-lg font-semibold text-white tracking-tight">ML Buddy</h1>
+        <div className="p-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+             <MLBuddyIcon className="w-5 h-5" />
+        </div>
+        <h1 className="text-sm font-semibold text-zinc-100 tracking-wide uppercase">ML Buddy</h1>
       </div>
     </header>
   );
