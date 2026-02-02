@@ -1,8 +1,10 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Sender, type Message } from '../types';
 import MLBuddyAvatar from './MLBuddyAvatar';
 import AlertTriangleIcon from './icons/AlertTriangleIcon';
+import CopyIcon from './icons/CopyIcon';
+import CheckIcon from './icons/CheckIcon';
 
 interface ChatMessageProps {
   message: Message;
@@ -15,8 +17,20 @@ const BlinkingCursor: React.FC = () => (
 );
 
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }) => {
+  const [copied, setCopied] = useState(false);
   const isUser = message.sender === Sender.User;
   const isError = message.isError ?? false;
+
+  const handleCopy = async () => {
+    if (!message.text) return;
+    try {
+      await navigator.clipboard.writeText(message.text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
+  };
 
   const getBubbleClasses = () => {
     if (isUser) {
@@ -52,6 +66,23 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
             {isStreaming && !isError && <BlinkingCursor />}
           </p>
         </div>
+        {!isUser && !isError && (
+          <div className="mt-1 flex items-center justify-start">
+            <button
+              onClick={handleCopy}
+              className="group flex items-center gap-1.5 px-2 py-1.5 text-xs font-medium text-slate-500 hover:text-slate-300 hover:bg-white/5 rounded-md transition-all"
+              aria-label={copied ? "Copied to clipboard" : "Copy to clipboard"}
+              title="Copy to clipboard"
+            >
+              {copied ? (
+                <CheckIcon className="w-3.5 h-3.5 text-green-400" />
+              ) : (
+                <CopyIcon className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100" />
+              )}
+              <span className={copied ? "text-green-400" : ""}>{copied ? 'Copied' : 'Copy'}</span>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
