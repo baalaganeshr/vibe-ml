@@ -1,0 +1,3 @@
+## 2025-02-14 - Accessible Action Buttons in Chat Bubbles
+**Learning:** Adding action buttons (like copy) to chat bubbles requires balancing visual clutter with accessibility. Using `opacity-0 group-hover:opacity-100` combined with `focus:opacity-100` is an effective pattern. However, absolute positioning of these buttons creates a layout constraint: text wrapping must be protected via padding (e.g., `pr-10`) to prevent overlap, especially on small screens or with long words.
+**Action:** When adding overlay actions to variable-width content containers, always reserve layout space (via padding) to prevent content occlusion, even if the action is normally hidden.
