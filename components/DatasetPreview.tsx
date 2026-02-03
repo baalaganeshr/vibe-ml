@@ -7,42 +7,53 @@ interface DatasetPreviewProps {
 
 const DatasetPreview: React.FC<DatasetPreviewProps> = ({ dataset }) => {
   return (
-    <div className="animate-fade-in h-full flex flex-col">
-      <h2 className="text-xl sm:text-2xl font-bold text-white mb-1">Data Preview</h2>
-      <p className="text-slate-400 mb-6">A sample of your uploaded data.</p>
-      
-      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-6 text-sm text-slate-400 mb-6">
-        <div><strong className="font-semibold text-slate-200">File:</strong> <span className="font-mono bg-slate-800/50 px-1.5 py-0.5 rounded">{dataset.filename}</span></div>
-        <div><strong className="font-semibold text-slate-200">Rows:</strong> {dataset.rows.toLocaleString()}</div>
-        <div><strong className="font-semibold text-slate-200">Columns:</strong> {dataset.columns.length}</div>
+    <div className="animate-fade-in h-full flex flex-col p-2">
+      <div className="flex items-end justify-between mb-6">
+        <div>
+            <h2 className="text-2xl font-bold text-white mb-1 tracking-tight">Data Preview</h2>
+            <p className="text-slate-400">A sample of your uploaded data.</p>
+        </div>
+        <div className="flex gap-4 text-sm text-slate-400 bg-white/5 px-4 py-2 rounded-lg border border-white/5">
+            <div><span className="text-slate-500 mr-2">Rows</span> <span className="text-white font-mono">{dataset.rows.toLocaleString()}</span></div>
+            <div className="w-px bg-white/10"></div>
+            <div><span className="text-slate-500 mr-2">Columns</span> <span className="text-white font-mono">{dataset.columns.length}</span></div>
+        </div>
       </div>
-      <div className="overflow-auto flex-grow rounded-lg border border-white/10">
-        <table className="min-w-full">
-          <thead className="sticky top-0 z-10 bg-[#0A0A0A]/80 backdrop-blur-sm">
-            <tr>
-              {dataset.columns.map((col, i) => (
-                <th
-                  key={i}
-                  scope="col"
-                  className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider"
-                >
-                  {col}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-white/5">
-            {dataset.preview.map((row, i) => (
-              <tr key={i} className="hover:bg-slate-800/20 transition-colors">
-                {row.map((cell, j) => (
-                  <td key={j} className="px-6 py-4 whitespace-nowrap text-sm text-slate-300">
-                    {String(cell)}
-                  </td>
+
+      <div className="flex-grow overflow-hidden rounded-xl border border-white/10 bg-[#0A0A0A] shadow-inner relative">
+         {/* Filename badge */}
+         <div className="absolute top-0 right-0 m-2 z-20">
+             <span className="text-xs font-mono bg-black/60 text-slate-300 px-2 py-1 rounded border border-white/5 backdrop-blur-md">{dataset.filename}</span>
+         </div>
+
+        <div className="h-full overflow-auto">
+            <table className="min-w-full border-collapse text-left text-sm">
+            <thead className="sticky top-0 z-10 bg-[#0A0A0A]/90 backdrop-blur-md shadow-sm">
+                <tr>
+                {dataset.columns.map((col, i) => (
+                    <th
+                    key={i}
+                    scope="col"
+                    className="whitespace-nowrap px-6 py-4 font-semibold text-slate-300 border-b border-white/10 first:pl-8"
+                    >
+                    {col}
+                    </th>
                 ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </tr>
+            </thead>
+            <tbody className="divide-y divide-white/5 bg-transparent">
+                {dataset.preview.map((row, i) => (
+                <tr key={i} className="hover:bg-indigo-500/5 transition-colors even:bg-white/[0.02]">
+                    {row.map((cell, j) => (
+                    <td key={j} className="whitespace-nowrap px-6 py-3 text-slate-400 first:pl-8 font-mono text-xs">
+                        {String(cell)}
+                    </td>
+                    ))}
+                </tr>
+                ))}
+            </tbody>
+            </table>
+        </div>
       </div>
     </div>
   );
