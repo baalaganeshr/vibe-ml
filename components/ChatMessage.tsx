@@ -20,12 +20,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
 
   const getBubbleClasses = () => {
     if (isUser) {
-        return 'bg-blue-600 text-white';
+        return 'bg-indigo-600 text-white shadow-sm';
     }
     if (isError) {
-        return 'bg-red-900/20 border border-red-500/30 text-red-300';
+        return 'bg-red-500/10 border border-red-500/20 text-red-200 shadow-sm';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    return 'bg-zinc-800 text-zinc-200 shadow-sm border border-white/5';
   };
   
   return (
@@ -43,7 +43,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
           className={`relative rounded-2xl px-5 py-3 text-base ${getBubbleClasses()}`}
         >
           {isError && (
-              <div className="absolute -left-2 -top-2 p-1 bg-[#141414] rounded-full">
+              <div className="absolute -left-2 -top-2 p-1 bg-zinc-900 border border-red-500/30 rounded-full shadow-md">
                   <AlertTriangleIcon className="w-4 h-4 text-red-400" />
               </div>
           )}

@@ -5,6 +5,7 @@ import DownloadIcon from './icons/DownloadIcon';
 import FeatureDetailModal from './FeatureDetailModal';
 import ConfusionMatrixDetailModal from './ConfusionMatrixDetailModal';
 import AlertTriangleIcon from './icons/AlertTriangleIcon';
+import { TargetIcon, ZapIcon, ActivityIcon, CheckCircleIcon } from './icons/StatsIcons';
 
 // --- MOCK DATA FOR MODALS --- //
 const mockFalsePositives = [
@@ -30,7 +31,7 @@ const GuardedComponent: React.FC<{ data: any; name: string; children: React.Reac
 
     if (!isDataValid()) {
         return (
-            <div className="bg-white/5 p-6 rounded-xl flex flex-col items-center justify-center text-center h-full min-h-[200px] border border-yellow-500/20">
+            <div className="bg-zinc-900/50 p-6 rounded-xl flex flex-col items-center justify-center text-center h-full min-h-[200px] border border-yellow-500/20">
                 <AlertTriangleIcon className="w-8 h-8 text-yellow-500 mb-3" />
                 <h4 className="font-semibold text-white">{name} Data Unavailable</h4>
                 <p className="text-sm text-slate-400">The model did not generate data for this section.</p>
@@ -40,11 +41,14 @@ const GuardedComponent: React.FC<{ data: any; name: string; children: React.Reac
     return <>{children}</>;
 };
 
-const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }> = ({ label, value, tooltip }) => (
-    <div className="relative group text-center bg-white/5 p-4 rounded-xl">
+const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string; icon?: React.ReactNode }> = ({ label, value, tooltip, icon }) => (
+    <div className="relative group flex flex-col items-center text-center bg-zinc-900/50 p-4 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
+        <div className="mb-2 p-2 bg-zinc-800/50 rounded-lg text-indigo-400">
+            {icon}
+        </div>
         <span className="text-sm text-slate-400">{label}</span>
         <p className="text-2xl sm:text-3xl font-bold text-white mt-1">{value}</p>
-        <div className="absolute bottom-full mb-2 w-max max-w-xs p-2 text-xs text-white bg-slate-800 border border-slate-700 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
+        <div className="absolute bottom-full mb-2 w-max max-w-xs p-2 text-xs text-white bg-zinc-800 border border-zinc-700 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
             {tooltip}
         </div>
     </div>
@@ -77,9 +81,9 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
   const [confusionModal, setConfusionModal] = useState<{ isOpen: boolean; title: string; data: any[] }>({ isOpen: false, title: '', data: [] });
 
   const tickColor = '#94a3b8'; // slate-400
-  const tooltipBackgroundColor = '#1C1C1C';
+  const tooltipBackgroundColor = '#18181b'; // zinc-900
   const tooltipBorderColor = 'rgba(255, 255, 255, 0.1)';
-  const accentColor = '#3B82F6'; // blue-500
+  const accentColor = '#6366f1'; // indigo-500
 
   const handleFeatureClick = (data: any) => {
     setSelectedFeature(data.payload);
@@ -113,17 +117,17 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
     <div className="space-y-12 animate-fade-in">
        <GuardedComponent data={metrics} name="Key Metrics">
          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <MetricDisplay label="Accuracy" value={`${(metrics.accuracy * 100).toFixed(1)}%`} tooltip="How often the model is correct." />
-            <MetricDisplay label="Precision" value={`${(metrics.precision * 100).toFixed(1)}%`} tooltip="Of all positive predictions, how many were correct." />
-            <MetricDisplay label="Recall" value={`${(metrics.recall * 100).toFixed(1)}%`} tooltip="Of all actual positives, how many did the model find." />
-            <MetricDisplay label="F1 Score" value={metrics.f1.toFixed(2)} tooltip="A single score balancing precision and recall."/>
+            <MetricDisplay label="Accuracy" value={`${(metrics.accuracy * 100).toFixed(1)}%`} tooltip="How often the model is correct." icon={<CheckCircleIcon className="w-5 h-5"/>} />
+            <MetricDisplay label="Precision" value={`${(metrics.precision * 100).toFixed(1)}%`} tooltip="Of all positive predictions, how many were correct." icon={<TargetIcon className="w-5 h-5"/>} />
+            <MetricDisplay label="Recall" value={`${(metrics.recall * 100).toFixed(1)}%`} tooltip="Of all actual positives, how many did the model find." icon={<ZapIcon className="w-5 h-5"/>} />
+            <MetricDisplay label="F1 Score" value={metrics.f1.toFixed(2)} tooltip="A single score balancing precision and recall." icon={<ActivityIcon className="w-5 h-5"/>} />
         </div>
        </GuardedComponent>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
               <GuardedComponent data={featureImportance} name="Feature Importance">
-                <div className="bg-white/5 p-6 rounded-xl">
+                <div className="bg-zinc-900/50 p-6 rounded-xl border border-white/5">
                     <h3 className="text-lg font-bold text-white mb-4">Feature Importance</h3>
                     <div style={{ width: '100%', height: 300 }}>
                         <ResponsiveContainer>
@@ -140,12 +144,12 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
                 </div>
               </GuardedComponent>
             </div>
-            <div className="bg-white/5 p-6 rounded-xl">
+            <div className="bg-zinc-900/50 p-6 rounded-xl border border-white/5">
                  <h3 className="text-lg font-bold text-white mb-4">Downloads</h3>
                     <div className="space-y-3">
-                        <button onClick={handleDownloadModel} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Model (.pkl)</button>
-                        <button onClick={handleDownloadPredictions} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Predictions (.csv)</button>
-                        <button onClick={handleDownloadReport} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Report (.json)</button>
+                        <button onClick={handleDownloadModel} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-zinc-800 hover:bg-zinc-700 transition-colors text-sm border border-white/5"><DownloadIcon /> Model (.pkl)</button>
+                        <button onClick={handleDownloadPredictions} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-zinc-800 hover:bg-zinc-700 transition-colors text-sm border border-white/5"><DownloadIcon /> Predictions (.csv)</button>
+                        <button onClick={handleDownloadReport} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-zinc-800 hover:bg-zinc-700 transition-colors text-sm border border-white/5"><DownloadIcon /> Report (.json)</button>
                     </div>
             </div>
         </div>
@@ -164,18 +168,18 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
                     <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: Yes</div>
                     
                     <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: No</div>
-                    <div onClick={() => alert('Viewing True Negatives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div></div>
-                    <div onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div></div>
+                    <button onClick={() => alert('Viewing True Negatives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-all hover:bg-green-500/20 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-green-500 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div></button>
+                    <button onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-all hover:bg-red-500/20 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-red-500 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div></button>
                     
                     <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: Yes</div>
-                    <div onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div></div>
-                    <div onClick={() => alert('Viewing True Positives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div></div>
+                    <button onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-all hover:bg-red-500/20 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-red-500 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div></button>
+                    <button onClick={() => alert('Viewing True Positives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-all hover:bg-green-500/20 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-green-500 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div></button>
                 </div>
             </div>
         </GuardedComponent>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <GuardedComponent data={rocCurve} name="ROC Curve">
-                <div className="bg-white/5 p-6 rounded-xl">
+                <div className="bg-zinc-900/50 p-6 rounded-xl border border-white/5">
                      <h3 className="text-lg font-bold text-white mb-1">ROC Curve</h3>
                      <p className="text-sm text-slate-400 mb-4">How well the model distinguishes classes.</p>
                      <div style={{ width: '100%', height: 250 }}>
@@ -184,7 +188,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
                 </div>
             </GuardedComponent>
             <GuardedComponent data={prCurve} name="Precision-Recall Curve">
-                 <div className="bg-white/5 p-6 rounded-xl">
+                 <div className="bg-zinc-900/50 p-6 rounded-xl border border-white/5">
                      <h3 className="text-lg font-bold text-white mb-1">Precision-Recall Curve</h3>
                      <p className="text-sm text-slate-400 mb-4">The trade-off between precision and recall.</p>
                      <div style={{ width: '100%', height: 250 }}>
@@ -199,7 +203,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
   const renderTrainingHistory = () => (
     <div className="animate-fade-in">
       <GuardedComponent data={trainingHistory} name="Training History">
-        <div className="bg-white/5 p-6 rounded-xl">
+        <div className="bg-zinc-900/50 p-6 rounded-xl border border-white/5">
             <h3 className="text-lg font-bold text-white mb-1">Training History</h3>
             <p className="text-sm text-slate-400 mb-4">How model performance changed during training.</p>
             <div style={{ width: '100%', height: 350 }}>

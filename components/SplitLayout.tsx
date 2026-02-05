@@ -61,13 +61,13 @@ const SplitLayout: React.FC<SplitLayoutProps> = ({ left, right }) => {
 
       {/* Divider */}
       <div
-        className="group hidden h-full w-2 cursor-col-resize items-center justify-center bg-transparent md:flex"
+        className="group hidden h-full w-2 cursor-col-resize items-center justify-center bg-transparent md:flex hover:w-3 transition-all duration-300"
         onMouseDown={handleMouseDown}
       >
-        <div className="h-full w-px bg-white/[.05] transition-colors group-hover:bg-blue-500"></div>
+        <div className="h-full w-0.5 bg-zinc-800 transition-colors group-hover:bg-indigo-500 rounded-full"></div>
       </div>
       <div className="h-2 w-full cursor-row-resize items-center justify-center bg-transparent md:hidden">
-         <div className="h-px w-full bg-white/[.05]"></div>
+         <div className="h-px w-full bg-zinc-800"></div>
       </div>
 
 
