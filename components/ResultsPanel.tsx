@@ -41,7 +41,7 @@ const GuardedComponent: React.FC<{ data: any; name: string; children: React.Reac
 };
 
 const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }> = ({ label, value, tooltip }) => (
-    <div className="relative group text-center bg-white/5 p-4 rounded-xl">
+    <div className="relative group text-center bg-white/5 border border-white/5 hover:bg-white/10 transition-colors p-4 rounded-xl cursor-default">
         <span className="text-sm text-slate-400">{label}</span>
         <p className="text-2xl sm:text-3xl font-bold text-white mt-1">{value}</p>
         <div className="absolute bottom-full mb-2 w-max max-w-xs p-2 text-xs text-white bg-slate-800 border border-slate-700 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
@@ -158,18 +158,57 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
             <div>
                 <h3 className="text-lg font-bold text-white mb-2">Confusion Matrix</h3>
                 <p className="text-sm text-slate-400 mb-4 max-w-2xl">A breakdown of correct and incorrect predictions. Click a cell to inspect samples.</p>
-                <div className="inline-grid grid-cols-[auto_1fr_1fr] grid-rows-[auto_1fr_1fr] gap-2 items-center text-sm font-sans bg-black/20 p-2 rounded-lg">
-                    <div />
-                    <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: No</div>
-                    <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: Yes</div>
-                    
-                    <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: No</div>
-                    <div onClick={() => alert('Viewing True Negatives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div></div>
-                    <div onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div></div>
-                    
-                    <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: Yes</div>
-                    <div onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div></div>
-                    <div onClick={() => alert('Viewing True Positives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div></div>
+                <div className="w-full max-w-2xl bg-black/20 p-4 rounded-xl border border-white/5">
+                    <div className="grid grid-cols-[auto_1fr_1fr] gap-4 text-sm">
+                        {/* Header Row */}
+                        <div className="font-semibold text-slate-400 flex items-end justify-end pb-2 border-b border-white/5">
+                            Actual \ Predicted
+                        </div>
+                        <div className="font-semibold text-slate-300 text-center pb-2 border-b border-white/5">
+                            Negative (0)
+                        </div>
+                        <div className="font-semibold text-slate-300 text-center pb-2 border-b border-white/5">
+                            Positive (1)
+                        </div>
+
+                        {/* Row 1: Actual Negative */}
+                        <div className="font-semibold text-slate-300 flex items-center justify-end pr-4 border-r border-white/5">
+                            Negative (0)
+                        </div>
+                        <button
+                            onClick={() => alert('Viewing True Negatives')}
+                            className="bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all rounded-lg p-4 text-center group"
+                        >
+                            <div className="text-2xl font-bold text-emerald-400 group-hover:scale-110 transition-transform">{confusionMatrix.tn}</div>
+                            <div className="text-xs text-emerald-500/70 font-medium mt-1">True Negative</div>
+                        </button>
+                        <button
+                            onClick={() => handleConfusionClick('False Positives', mockFalsePositives)}
+                            className="bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/20 transition-all rounded-lg p-4 text-center group"
+                        >
+                            <div className="text-2xl font-bold text-rose-400 group-hover:scale-110 transition-transform">{confusionMatrix.fp}</div>
+                            <div className="text-xs text-rose-500/70 font-medium mt-1">False Positive</div>
+                        </button>
+
+                        {/* Row 2: Actual Positive */}
+                        <div className="font-semibold text-slate-300 flex items-center justify-end pr-4 border-r border-white/5">
+                            Positive (1)
+                        </div>
+                        <button
+                            onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)}
+                            className="bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/20 transition-all rounded-lg p-4 text-center group"
+                        >
+                            <div className="text-2xl font-bold text-rose-400 group-hover:scale-110 transition-transform">{confusionMatrix.fn}</div>
+                            <div className="text-xs text-rose-500/70 font-medium mt-1">False Negative</div>
+                        </button>
+                        <button
+                            onClick={() => alert('Viewing True Positives')}
+                            className="bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all rounded-lg p-4 text-center group"
+                        >
+                            <div className="text-2xl font-bold text-emerald-400 group-hover:scale-110 transition-transform">{confusionMatrix.tp}</div>
+                            <div className="text-xs text-emerald-500/70 font-medium mt-1">True Positive</div>
+                        </button>
+                    </div>
                 </div>
             </div>
         </GuardedComponent>
