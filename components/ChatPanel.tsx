@@ -16,9 +16,9 @@ interface ChatPanelProps {
 
 const WelcomeCard: React.FC = () => (
     <div className="text-center p-8 animate-fade-in">
-        <MLBuddyIcon className="w-12 h-12 text-white/80 mx-auto mb-6"/>
+        <MLBuddyIcon className="w-16 h-16 text-indigo-500 mx-auto mb-6 drop-shadow-[0_0_15px_rgba(99,102,241,0.3)]"/>
         <h1 className="text-white text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Welcome to ML Buddy</h1>
-        <p className="text-slate-400 max-w-xs sm:max-w-sm mx-auto">Describe your goal or upload a CSV to begin building your model.</p>
+        <p className="text-slate-400 max-w-xs sm:max-w-sm mx-auto text-lg">Describe your goal or upload a CSV to begin building your model.</p>
     </div>
 );
 
@@ -71,7 +71,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
         ))}
       </div>
       {!hasDataset && messages.length === 0 && <ExampleUseCases onSendMessage={onSendMessage} />}
-      <div className="border-t border-white/5 p-4 bg-black/10">
+      <div className="border-t border-white/5 p-4 bg-zinc-950/50 backdrop-blur-sm">
         <ChatInput onSendMessage={onSendMessage} onFileUpload={onFileUpload} isStreaming={isStreaming} hasDataset={hasDataset} />
       </div>
     </div>
