@@ -15,10 +15,22 @@ interface ChatPanelProps {
 }
 
 const WelcomeCard: React.FC = () => (
-    <div className="text-center p-8 animate-fade-in">
-        <MLBuddyIcon className="w-12 h-12 text-white/80 mx-auto mb-6"/>
-        <h1 className="text-white text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Welcome to ML Buddy</h1>
-        <p className="text-slate-400 max-w-xs sm:max-w-sm mx-auto">Describe your goal or upload a CSV to begin building your model.</p>
+    <div className="flex flex-col items-center justify-center p-8 animate-fade-in space-y-8 my-auto">
+        <div className="relative group">
+            <div className="absolute -inset-4 bg-indigo-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
+            <div className="relative p-4 bg-zinc-900/50 rounded-2xl ring-1 ring-white/10 shadow-xl backdrop-blur-sm">
+                 <MLBuddyIcon className="w-12 h-12 text-indigo-400 drop-shadow-md" />
+            </div>
+        </div>
+        <div className="text-center space-y-3 max-w-md mx-auto">
+            <h1 className="text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-zinc-400 tracking-tight pb-1">
+                ML Buddy
+            </h1>
+            <p className="text-zinc-400 text-base sm:text-lg leading-relaxed">
+                Your AI companion for data science. <br className="hidden sm:block"/>
+                Describe your goal or upload a CSV to begin.
+            </p>
+        </div>
     </div>
 );
 
@@ -36,7 +48,9 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+        // Use smooth scroll only if not initially loading (to avoid jump)
+        // But for new messages, smooth is nice.
+       scrollRef.current.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
     }
   }, [messages]);
 
@@ -63,16 +77,40 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
   }, [onChatScroll]);
 
   return (
-    <div className="flex h-full flex-col bg-transparent">
-      <div ref={scrollRef} className={`flex-1 overflow-y-auto p-4 sm:p-8 space-y-6 sm:space-y-8 ${showWelcome ? 'flex flex-col justify-center' : ''}`}>
+    <div className="flex h-full flex-col bg-transparent relative overflow-hidden">
+      {/* Messages Area */}
+      <div
+        ref={scrollRef}
+        className={`flex-1 overflow-y-auto px-4 sm:px-8 pt-20 pb-2 space-y-8 scroll-smooth scrollbar-thin scrollbar-thumb-zinc-800 scrollbar-track-transparent ${showWelcome ? 'flex flex-col justify-center' : ''}`}
+      >
         {showWelcome && <WelcomeCard />}
         {messages.map((msg, index) => (
-          <ChatMessage key={msg.id} message={msg} isStreaming={isStreaming && index === messages.length - 1} style={{ animationDelay: `${Math.min(index * 100, 500)}ms` }} />
+          <ChatMessage
+            key={msg.id}
+            message={msg}
+            isStreaming={isStreaming && index === messages.length - 1}
+            style={{ animationDelay: `${Math.min(index * 50, 300)}ms` }}
+          />
         ))}
+         {/* Spacer for bottom input */}
+         <div className="h-4" />
       </div>
-      {!hasDataset && messages.length === 0 && <ExampleUseCases onSendMessage={onSendMessage} />}
-      <div className="border-t border-white/5 p-4 bg-black/10">
-        <ChatInput onSendMessage={onSendMessage} onFileUpload={onFileUpload} isStreaming={isStreaming} hasDataset={hasDataset} />
+
+      {/* Suggestion Chips (only if empty) */}
+      {!hasDataset && messages.length === 0 && (
+         <div className="px-4 sm:px-8 pb-4 animate-fade-in-fast">
+            <ExampleUseCases onSendMessage={onSendMessage} />
+         </div>
+      )}
+
+      {/* Input Area */}
+      <div className="relative z-10 px-4 pb-6 pt-2 bg-gradient-to-t from-zinc-950 via-zinc-950/90 to-transparent">
+        <ChatInput
+            onSendMessage={onSendMessage}
+            onFileUpload={onFileUpload}
+            isStreaming={isStreaming}
+            hasDataset={hasDataset}
+        />
       </div>
     </div>
   );
