@@ -1,8 +1,10 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Sender, type Message } from '../types';
 import MLBuddyAvatar from './MLBuddyAvatar';
 import AlertTriangleIcon from './icons/AlertTriangleIcon';
+import CopyIcon from './icons/CopyIcon';
+import CheckIcon from './icons/CheckIcon';
 
 interface ChatMessageProps {
   message: Message;
@@ -15,8 +17,20 @@ const BlinkingCursor: React.FC = () => (
 );
 
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }) => {
+  const [copied, setCopied] = useState(false);
   const isUser = message.sender === Sender.User;
   const isError = message.isError ?? false;
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(message.text)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch((err) => {
+        console.error('Failed to copy:', err);
+      });
+  };
 
   const getBubbleClasses = () => {
     if (isUser) {
@@ -30,7 +44,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
   
   return (
     <div 
-        className={`flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in`}
+        className={`group flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in`}
         style={style}
     >
       {!isUser && (
@@ -52,6 +66,18 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
             {isStreaming && !isError && <BlinkingCursor />}
           </p>
         </div>
+        {!isUser && !isError && (
+          <div className="mt-1 ml-1 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 focus-within:opacity-100">
+            <button
+              onClick={handleCopy}
+              className="p-1 rounded hover:bg-white/10 text-slate-500 hover:text-slate-300 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+              aria-label={copied ? "Copied" : "Copy to clipboard"}
+              title="Copy to clipboard"
+            >
+              {copied ? <CheckIcon className="w-4 h-4 text-green-500" /> : <CopyIcon className="w-4 h-4" />}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
