@@ -1,0 +1,1 @@
+## 2024-05-23 - Invisible UX Controls\n**Learning:** The app's minimalist aesthetic benefits from hiding utility actions (like copy) until hover/focus. Absolute positioning with padding reservation ensures no layout shift.\n**Action:** Use 'group-hover' visibility for secondary actions on list items or cards to reduce visual noise.
