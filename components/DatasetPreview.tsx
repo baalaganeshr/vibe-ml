@@ -16,15 +16,15 @@ const DatasetPreview: React.FC<DatasetPreviewProps> = ({ dataset }) => {
         <div><strong className="font-semibold text-slate-200">Rows:</strong> {dataset.rows.toLocaleString()}</div>
         <div><strong className="font-semibold text-slate-200">Columns:</strong> {dataset.columns.length}</div>
       </div>
-      <div className="overflow-auto flex-grow rounded-lg border border-white/10">
+      <div className="overflow-auto flex-grow rounded-xl border border-white/5 bg-zinc-900/30">
         <table className="min-w-full">
-          <thead className="sticky top-0 z-10 bg-[#0A0A0A]/80 backdrop-blur-sm">
+          <thead className="sticky top-0 z-10 bg-zinc-900/90 backdrop-blur-md">
             <tr>
               {dataset.columns.map((col, i) => (
                 <th
                   key={i}
                   scope="col"
-                  className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider"
+                  className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-zinc-500"
                 >
                   {col}
                 </th>
@@ -33,9 +33,9 @@ const DatasetPreview: React.FC<DatasetPreviewProps> = ({ dataset }) => {
           </thead>
           <tbody className="divide-y divide-white/5">
             {dataset.preview.map((row, i) => (
-              <tr key={i} className="hover:bg-slate-800/20 transition-colors">
+              <tr key={i} className="group hover:bg-white/[0.02] transition-colors">
                 {row.map((cell, j) => (
-                  <td key={j} className="px-6 py-4 whitespace-nowrap text-sm text-slate-300">
+                  <td key={j} className="px-6 py-4 whitespace-nowrap text-sm text-zinc-400 group-hover:text-zinc-200 transition-colors">
                     {String(cell)}
                   </td>
                 ))}
