@@ -82,15 +82,18 @@ const ChatInput: React.FC<ChatInputProps> = ({
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="bg-[#1C1C1C] rounded-xl p-2 flex items-start gap-2 border border-white/10">
+      <form
+        onSubmit={handleSubmit}
+        className="relative flex items-end gap-2 rounded-2xl bg-zinc-900/50 p-2 shadow-lg shadow-black/20 ring-1 ring-white/5 backdrop-blur-md transition-shadow focus-within:ring-indigo-500/50 focus-within:shadow-indigo-500/10"
+      >
         <button
           type="button"
           onClick={handleUploadClick}
           disabled={isStreaming}
-          className="w-9 h-9 flex-shrink-0 rounded-lg flex items-center justify-center text-slate-400 hover:text-blue-400 hover:bg-white/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
           aria-label="Attach file"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.59a2 2 0 0 1-2.83-2.83l.79-.79"></path></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:scale-110"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.59a2 2 0 0 1-2.83-2.83l.79-.79"></path></svg>
         </button>
         <textarea
           ref={textareaRef}
@@ -107,17 +110,17 @@ const ChatInput: React.FC<ChatInputProps> = ({
               ? "What do you want to predict? e.g., 'churn'" 
               : "Describe your goal or upload data..."
           }
-          className="flex-1 resize-none bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none max-h-32 pt-1.5"
+          className="max-h-32 min-h-[40px] w-full flex-1 resize-none bg-transparent py-2.5 text-[15px] text-zinc-200 placeholder:text-zinc-500 focus:outline-none"
           rows={1}
           disabled={isStreaming}
         />
         <button
           type="submit"
           disabled={!text.trim() || isStreaming}
-          className="w-9 h-9 flex-shrink-0 rounded-lg bg-blue-600 flex items-center justify-center text-white disabled:opacity-50 disabled:bg-slate-700 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-105 active:scale-95"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-900/20 transition-all hover:scale-105 hover:bg-indigo-500 active:scale-95 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500 disabled:opacity-50"
           aria-label="Send message"
         >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg>
         </button>
       </form>
       <input

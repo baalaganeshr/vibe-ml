@@ -41,10 +41,12 @@ const GuardedComponent: React.FC<{ data: any; name: string; children: React.Reac
 };
 
 const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }> = ({ label, value, tooltip }) => (
-    <div className="relative group text-center bg-white/5 p-4 rounded-xl">
-        <span className="text-sm text-slate-400">{label}</span>
-        <p className="text-2xl sm:text-3xl font-bold text-white mt-1">{value}</p>
-        <div className="absolute bottom-full mb-2 w-max max-w-xs p-2 text-xs text-white bg-slate-800 border border-slate-700 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
+    <div className="relative group overflow-hidden rounded-2xl bg-zinc-900/50 p-5 shadow-lg shadow-black/20 ring-1 ring-white/5 transition-all hover:ring-indigo-500/20">
+        <div className="flex items-center justify-between mb-2">
+            <span className="text-sm font-medium text-zinc-400">{label}</span>
+        </div>
+        <p className="text-3xl font-bold tracking-tight text-white">{value}</p>
+        <div className="absolute bottom-full mb-2 w-max max-w-xs p-2 text-xs text-zinc-200 bg-zinc-800 border border-zinc-700 rounded-md shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10 backdrop-blur-md">
             {tooltip}
         </div>
     </div>
@@ -53,12 +55,11 @@ const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }>
 const TabButton: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({ active, onClick, children }) => (
     <button
         onClick={onClick}
-        className={`px-4 py-2 text-sm font-medium transition-colors relative ${
-            active ? 'text-white' : 'text-slate-400 hover:text-white'
+        className={`relative px-4 py-1.5 text-sm font-medium transition-all rounded-md ${
+            active ? 'text-white bg-zinc-700 shadow-sm' : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
         }`}
     >
         {children}
-        {active && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full"></div>}
     </button>
 );
 
@@ -76,10 +77,10 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
   const [selectedFeature, setSelectedFeature] = useState<FeatureImportance | null>(null);
   const [confusionModal, setConfusionModal] = useState<{ isOpen: boolean; title: string; data: any[] }>({ isOpen: false, title: '', data: [] });
 
-  const tickColor = '#94a3b8'; // slate-400
-  const tooltipBackgroundColor = '#1C1C1C';
+  const tickColor = '#a1a1aa'; // zinc-400
+  const tooltipBackgroundColor = '#18181b'; // zinc-900
   const tooltipBorderColor = 'rgba(255, 255, 255, 0.1)';
-  const accentColor = '#3B82F6'; // blue-500
+  const accentColor = '#6366f1'; // indigo-500
 
   const handleFeatureClick = (data: any) => {
     setSelectedFeature(data.payload);
@@ -238,13 +239,15 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
         <p className="text-slate-400 max-w-2xl mx-auto">An overview of your model's performance and characteristics.</p>
       </section>
       
-      <div className="flex items-center justify-center space-x-2 border-b border-white/10">
-        <TabButton active={activeTab === 'summary'} onClick={() => setActiveTab('summary')}>Summary</TabButton>
-        <TabButton active={activeTab === 'performance'} onClick={() => setActiveTab('performance')}>Performance</TabButton>
-        <TabButton active={activeTab === 'training'} onClick={() => setActiveTab('training')}>Training</TabButton>
+      <div className="flex items-center justify-center pb-6">
+        <div className="inline-flex items-center rounded-lg bg-zinc-900/50 p-1 ring-1 ring-white/5 backdrop-blur-sm">
+            <TabButton active={activeTab === 'summary'} onClick={() => setActiveTab('summary')}>Summary</TabButton>
+            <TabButton active={activeTab === 'performance'} onClick={() => setActiveTab('performance')}>Performance</TabButton>
+            <TabButton active={activeTab === 'training'} onClick={() => setActiveTab('training')}>Training</TabButton>
+        </div>
       </div>
 
-      <div className="pt-4">
+      <div>
         {renderContent()}
       </div>
 
