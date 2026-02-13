@@ -11,6 +11,7 @@ interface PreviewPanelProps {
   results: TrainingResults | null;
   onTrainingComplete: (results: TrainingResults) => void;
   targetVariable: string | null;
+  onFileUpload: (file: File) => void;
 }
 
 const PreviewPanel: React.FC<PreviewPanelProps> = ({
@@ -19,18 +20,19 @@ const PreviewPanel: React.FC<PreviewPanelProps> = ({
   results,
   onTrainingComplete,
   targetVariable,
+  onFileUpload,
 }) => {
   const renderContent = () => {
     switch (state) {
       case PanelState.Preview:
-        return dataset ? <DatasetPreview dataset={dataset} /> : <FileUploadPrompt />;
+        return dataset ? <DatasetPreview dataset={dataset} /> : <FileUploadPrompt onFileUpload={onFileUpload} />;
       case PanelState.Training:
         return <TrainingProgress onComplete={onTrainingComplete} dataset={dataset} targetVariable={targetVariable} />;
       case PanelState.Results:
         return results ? <ResultsPanel results={results} /> : <p>No results yet.</p>;
       case PanelState.Upload:
       default:
-        return <FileUploadPrompt />;
+        return <FileUploadPrompt onFileUpload={onFileUpload} />;
     }
   };
 
