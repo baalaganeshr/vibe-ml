@@ -164,12 +164,44 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
                     <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: Yes</div>
                     
                     <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: No</div>
-                    <div onClick={() => alert('Viewing True Negatives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div></div>
-                    <div onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div></div>
+                    <button
+                        type="button"
+                        onClick={() => alert('Viewing True Negatives')}
+                        className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1C]"
+                        aria-label={`True Negatives: ${confusionMatrix.tn}, click to view details`}
+                    >
+                        <div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div>
+                        <div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => handleConfusionClick('False Positives', mockFalsePositives)}
+                        className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1C]"
+                        aria-label={`False Positives: ${confusionMatrix.fp}, click to view details`}
+                    >
+                        <div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div>
+                        <div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div>
+                    </button>
                     
                     <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: Yes</div>
-                    <div onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div></div>
-                    <div onClick={() => alert('Viewing True Positives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div></div>
+                    <button
+                        type="button"
+                        onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)}
+                        className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1C]"
+                        aria-label={`False Negatives: ${confusionMatrix.fn}, click to view details`}
+                    >
+                        <div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div>
+                        <div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => alert('Viewing True Positives')}
+                        className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1C]"
+                        aria-label={`True Positives: ${confusionMatrix.tp}, click to view details`}
+                    >
+                        <div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div>
+                        <div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div>
+                    </button>
                 </div>
             </div>
         </GuardedComponent>
