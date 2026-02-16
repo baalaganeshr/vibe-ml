@@ -61,13 +61,26 @@ const SplitLayout: React.FC<SplitLayoutProps> = ({ left, right }) => {
 
       {/* Divider */}
       <div
-        className="group hidden h-full w-2 cursor-col-resize items-center justify-center bg-transparent md:flex"
+        className="group relative z-20 hidden h-full w-4 -ml-2 -mr-2 cursor-col-resize items-center justify-center bg-transparent md:flex"
         onMouseDown={handleMouseDown}
       >
-        <div className="h-full w-px bg-white/[.05] transition-colors group-hover:bg-blue-500"></div>
+        <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/10 transition-colors group-hover:bg-blue-500/50"></div>
+        <div className="z-10 flex h-8 w-4 items-center justify-center rounded-full bg-zinc-800 border border-white/10 text-slate-400 opacity-0 transition-opacity group-hover:opacity-100 shadow-md">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+            <circle cx="2" cy="2" r="1" />
+            <circle cx="2" cy="5" r="1" />
+            <circle cx="2" cy="8" r="1" />
+            <circle cx="5" cy="2" r="1" />
+            <circle cx="5" cy="5" r="1" />
+            <circle cx="5" cy="8" r="1" />
+            <circle cx="8" cy="2" r="1" />
+            <circle cx="8" cy="5" r="1" />
+            <circle cx="8" cy="8" r="1" />
+          </svg>
+        </div>
       </div>
       <div className="h-2 w-full cursor-row-resize items-center justify-center bg-transparent md:hidden">
-         <div className="h-px w-full bg-white/[.05]"></div>
+         <div className="h-px w-full bg-white/10"></div>
       </div>
 
 

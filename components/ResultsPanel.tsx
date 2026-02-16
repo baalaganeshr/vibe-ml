@@ -41,7 +41,7 @@ const GuardedComponent: React.FC<{ data: any; name: string; children: React.Reac
 };
 
 const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }> = ({ label, value, tooltip }) => (
-    <div className="relative group text-center bg-white/5 p-4 rounded-xl">
+    <div className="relative group text-center bg-zinc-900/50 backdrop-blur-sm border border-white/5 p-4 rounded-xl hover:border-indigo-500/30 transition-colors">
         <span className="text-sm text-slate-400">{label}</span>
         <p className="text-2xl sm:text-3xl font-bold text-white mt-1">{value}</p>
         <div className="absolute bottom-full mb-2 w-max max-w-xs p-2 text-xs text-white bg-slate-800 border border-slate-700 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
@@ -53,12 +53,11 @@ const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }>
 const TabButton: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({ active, onClick, children }) => (
     <button
         onClick={onClick}
-        className={`px-4 py-2 text-sm font-medium transition-colors relative ${
-            active ? 'text-white' : 'text-slate-400 hover:text-white'
+        className={`px-4 py-1.5 text-sm font-medium transition-all duration-200 rounded-md ${
+            active ? 'bg-zinc-800 text-white shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'
         }`}
     >
         {children}
-        {active && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full"></div>}
     </button>
 );
 
@@ -123,7 +122,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
               <GuardedComponent data={featureImportance} name="Feature Importance">
-                <div className="bg-white/5 p-6 rounded-xl">
+                <div className="bg-zinc-900/50 backdrop-blur-sm border border-white/5 p-6 rounded-xl">
                     <h3 className="text-lg font-bold text-white mb-4">Feature Importance</h3>
                     <div style={{ width: '100%', height: 300 }}>
                         <ResponsiveContainer>
@@ -140,7 +139,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
                 </div>
               </GuardedComponent>
             </div>
-            <div className="bg-white/5 p-6 rounded-xl">
+            <div className="bg-zinc-900/50 backdrop-blur-sm border border-white/5 p-6 rounded-xl">
                  <h3 className="text-lg font-bold text-white mb-4">Downloads</h3>
                     <div className="space-y-3">
                         <button onClick={handleDownloadModel} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Model (.pkl)</button>
@@ -158,24 +157,24 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
             <div>
                 <h3 className="text-lg font-bold text-white mb-2">Confusion Matrix</h3>
                 <p className="text-sm text-slate-400 mb-4 max-w-2xl">A breakdown of correct and incorrect predictions. Click a cell to inspect samples.</p>
-                <div className="inline-grid grid-cols-[auto_1fr_1fr] grid-rows-[auto_1fr_1fr] gap-2 items-center text-sm font-sans bg-black/20 p-2 rounded-lg">
+                <div className="inline-grid grid-cols-[auto_1fr_1fr] grid-rows-[auto_1fr_1fr] gap-3 items-center text-sm font-sans bg-black/20 p-4 rounded-2xl border border-white/5">
                     <div />
-                    <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: No</div>
-                    <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: Yes</div>
+                    <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm uppercase tracking-wide">Predicted: No</div>
+                    <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm uppercase tracking-wide">Predicted: Yes</div>
                     
-                    <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: No</div>
-                    <div onClick={() => alert('Viewing True Negatives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div></div>
-                    <div onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div></div>
+                    <div className="text-slate-400 font-semibold p-2 pr-4 text-right uppercase tracking-wide">Actual: No</div>
+                    <button type="button" onClick={() => alert('Viewing True Negatives')} className="group bg-emerald-500/10 p-3 sm:p-5 rounded-xl cursor-pointer transition-all hover:bg-emerald-500/20 hover:ring-2 ring-emerald-500/30 text-center border border-emerald-500/20"><div className="text-xl sm:text-2xl font-bold text-white group-hover:scale-110 transition-transform">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-emerald-300/80 mt-1 uppercase font-semibold">True Negative</div></button>
+                    <button type="button" onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="group bg-rose-500/10 p-3 sm:p-5 rounded-xl cursor-pointer transition-all hover:bg-rose-500/20 hover:ring-2 ring-rose-500/30 text-center border border-rose-500/20"><div className="text-xl sm:text-2xl font-bold text-white group-hover:scale-110 transition-transform">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-rose-300/80 mt-1 uppercase font-semibold">False Positive</div></button>
                     
-                    <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: Yes</div>
-                    <div onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div></div>
-                    <div onClick={() => alert('Viewing True Positives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div></div>
+                    <div className="text-slate-400 font-semibold p-2 pr-4 text-right uppercase tracking-wide">Actual: Yes</div>
+                    <button type="button" onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="group bg-rose-500/10 p-3 sm:p-5 rounded-xl cursor-pointer transition-all hover:bg-rose-500/20 hover:ring-2 ring-rose-500/30 text-center border border-rose-500/20"><div className="text-xl sm:text-2xl font-bold text-white group-hover:scale-110 transition-transform">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-rose-300/80 mt-1 uppercase font-semibold">False Negative</div></button>
+                    <button type="button" onClick={() => alert('Viewing True Positives')} className="group bg-emerald-500/10 p-3 sm:p-5 rounded-xl cursor-pointer transition-all hover:bg-emerald-500/20 hover:ring-2 ring-emerald-500/30 text-center border border-emerald-500/20"><div className="text-xl sm:text-2xl font-bold text-white group-hover:scale-110 transition-transform">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-emerald-300/80 mt-1 uppercase font-semibold">True Positive</div></button>
                 </div>
             </div>
         </GuardedComponent>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <GuardedComponent data={rocCurve} name="ROC Curve">
-                <div className="bg-white/5 p-6 rounded-xl">
+                <div className="bg-zinc-900/50 backdrop-blur-sm border border-white/5 p-6 rounded-xl">
                      <h3 className="text-lg font-bold text-white mb-1">ROC Curve</h3>
                      <p className="text-sm text-slate-400 mb-4">How well the model distinguishes classes.</p>
                      <div style={{ width: '100%', height: 250 }}>
@@ -184,7 +183,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
                 </div>
             </GuardedComponent>
             <GuardedComponent data={prCurve} name="Precision-Recall Curve">
-                 <div className="bg-white/5 p-6 rounded-xl">
+                 <div className="bg-zinc-900/50 backdrop-blur-sm border border-white/5 p-6 rounded-xl">
                      <h3 className="text-lg font-bold text-white mb-1">Precision-Recall Curve</h3>
                      <p className="text-sm text-slate-400 mb-4">The trade-off between precision and recall.</p>
                      <div style={{ width: '100%', height: 250 }}>
@@ -199,7 +198,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
   const renderTrainingHistory = () => (
     <div className="animate-fade-in">
       <GuardedComponent data={trainingHistory} name="Training History">
-        <div className="bg-white/5 p-6 rounded-xl">
+        <div className="bg-zinc-900/50 backdrop-blur-sm border border-white/5 p-6 rounded-xl">
             <h3 className="text-lg font-bold text-white mb-1">Training History</h3>
             <p className="text-sm text-slate-400 mb-4">How model performance changed during training.</p>
             <div style={{ width: '100%', height: 350 }}>
@@ -238,7 +237,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
         <p className="text-slate-400 max-w-2xl mx-auto">An overview of your model's performance and characteristics.</p>
       </section>
       
-      <div className="flex items-center justify-center space-x-2 border-b border-white/10">
+      <div className="flex items-center justify-center p-1 bg-black/20 backdrop-blur-sm rounded-lg w-max mx-auto border border-white/5">
         <TabButton active={activeTab === 'summary'} onClick={() => setActiveTab('summary')}>Summary</TabButton>
         <TabButton active={activeTab === 'performance'} onClick={() => setActiveTab('performance')}>Performance</TabButton>
         <TabButton active={activeTab === 'training'} onClick={() => setActiveTab('training')}>Training</TabButton>

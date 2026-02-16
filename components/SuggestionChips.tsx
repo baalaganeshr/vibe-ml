@@ -28,9 +28,9 @@ const ExampleUseCases: React.FC<ExampleUseCasesProps> = ({ onSendMessage }) => {
           <button
             key={s.title}
             onClick={() => onSendMessage(s.prompt)}
-            className="group bg-white/5 border border-transparent rounded-lg px-4 py-2 hover:bg-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer text-left text-slate-300 text-sm"
+            className="group bg-zinc-800/50 backdrop-blur-sm border border-white/5 rounded-xl px-4 py-3 hover:bg-zinc-700/50 hover:border-white/10 transition-all duration-200 cursor-pointer text-left text-slate-300 text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5"
           >
-            {s.title}
+            <span className="font-medium text-slate-200">{s.title}</span>
           </button>
         ))}
       </div>
