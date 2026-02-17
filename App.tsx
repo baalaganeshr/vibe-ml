@@ -181,9 +181,16 @@ const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-transparent text-slate-200 overflow-hidden">
-      <Header isScrolled={isScrolled} />
-      <main className="flex-grow min-h-0">
+    <div className="h-screen w-screen flex flex-col bg-[#09090b] text-slate-200 overflow-hidden relative selection:bg-indigo-500/30 selection:text-indigo-200">
+      {/* Background Gradient */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/20 via-zinc-900/0 to-zinc-900/0"></div>
+        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay"></div>
+      </div>
+
+      <div className="relative z-10 flex flex-col h-full">
+        <Header isScrolled={isScrolled} />
+        <main className="flex-grow min-h-0">
         <SplitLayout
           left={
             <ChatPanel
@@ -204,8 +211,9 @@ const App: React.FC = () => {
               targetVariable={targetVariable}
             />
           }
-        />
-      </main>
+          />
+        </main>
+      </div>
     </div>
   );
 };
