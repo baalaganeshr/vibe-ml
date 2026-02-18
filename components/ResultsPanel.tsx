@@ -17,8 +17,13 @@ const mockFalseNegatives = [
 ];
 const modalHeaders = ["ID", "Age", "Income", "Usage", "Last Purchase", "Tickets", "Actual", "Predicted"];
 
-
 // --- HELPER COMPONENTS --- //
+
+const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
+  <div className={`bg-zinc-900/50 backdrop-blur-sm border border-white/5 rounded-2xl p-6 shadow-sm hover:border-white/10 transition-colors ${className}`}>
+    {children}
+  </div>
+);
 
 const GuardedComponent: React.FC<{ data: any; name: string; children: React.ReactNode }> = ({ data, name, children }) => {
     const isDataValid = () => {
@@ -30,38 +35,44 @@ const GuardedComponent: React.FC<{ data: any; name: string; children: React.Reac
 
     if (!isDataValid()) {
         return (
-            <div className="bg-white/5 p-6 rounded-xl flex flex-col items-center justify-center text-center h-full min-h-[200px] border border-yellow-500/20">
-                <AlertTriangleIcon className="w-8 h-8 text-yellow-500 mb-3" />
-                <h4 className="font-semibold text-white">{name} Data Unavailable</h4>
-                <p className="text-sm text-slate-400">The model did not generate data for this section.</p>
-            </div>
+            <Card className="flex flex-col items-center justify-center text-center min-h-[200px] border-yellow-500/10 bg-yellow-500/5">
+                <AlertTriangleIcon className="w-8 h-8 text-yellow-500/50 mb-3" />
+                <h4 className="font-semibold text-yellow-200/80">{name} Unavailable</h4>
+                <p className="text-sm text-yellow-200/40 mt-1">No data generated for this metric.</p>
+            </Card>
         );
     }
     return <>{children}</>;
 };
 
-const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }> = ({ label, value, tooltip }) => (
-    <div className="relative group text-center bg-white/5 p-4 rounded-xl">
-        <span className="text-sm text-slate-400">{label}</span>
-        <p className="text-2xl sm:text-3xl font-bold text-white mt-1">{value}</p>
-        <div className="absolute bottom-full mb-2 w-max max-w-xs p-2 text-xs text-white bg-slate-800 border border-slate-700 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
+const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string; icon?: React.ReactNode }> = ({ label, value, tooltip, icon }) => (
+    <div className="relative group text-center bg-zinc-800/40 border border-white/5 p-5 rounded-2xl hover:bg-zinc-800/60 transition-all duration-300">
+        <span className="text-xs font-medium uppercase tracking-wider text-slate-500 mb-1 block">{label}</span>
+        <p className="text-3xl font-bold text-white tracking-tight">{value}</p>
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-max max-w-[200px] p-2 text-xs text-slate-200 bg-zinc-900 border border-zinc-700 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20">
             {tooltip}
+            <div className="absolute bottom-[-5px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-zinc-900 border-b border-r border-zinc-700 rotate-45"></div>
         </div>
     </div>
 );
 
-const TabButton: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({ active, onClick, children }) => (
-    <button
-        onClick={onClick}
-        className={`px-4 py-2 text-sm font-medium transition-colors relative ${
-            active ? 'text-white' : 'text-slate-400 hover:text-white'
-        }`}
-    >
-        {children}
-        {active && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full"></div>}
-    </button>
+const TabControl: React.FC<{ activeTab: string; onChange: (tab: string) => void }> = ({ activeTab, onChange }) => (
+    <div className="bg-black/30 p-1.5 rounded-xl inline-flex gap-1 border border-white/5 backdrop-blur-md">
+        {['summary', 'performance', 'training'].map((tab) => (
+            <button
+                key={tab}
+                onClick={() => onChange(tab)}
+                className={`px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200 capitalize ${
+                    activeTab === tab
+                        ? 'bg-zinc-700/80 text-white shadow-md shadow-black/20 ring-1 ring-white/10'
+                        : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                }`}
+            >
+                {tab}
+            </button>
+        ))}
+    </div>
 );
-
 
 // --- MAIN RESULTS PANEL --- //
 
@@ -76,10 +87,9 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
   const [selectedFeature, setSelectedFeature] = useState<FeatureImportance | null>(null);
   const [confusionModal, setConfusionModal] = useState<{ isOpen: boolean; title: string; data: any[] }>({ isOpen: false, title: '', data: [] });
 
-  const tickColor = '#94a3b8'; // slate-400
-  const tooltipBackgroundColor = '#1C1C1C';
-  const tooltipBorderColor = 'rgba(255, 255, 255, 0.1)';
-  const accentColor = '#3B82F6'; // blue-500
+  const tickColor = '#71717a'; // zinc-500
+  const tooltipStyle = { backgroundColor: '#18181b', borderColor: '#27272a', color: '#e4e4e7', borderRadius: '0.75rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.5)' };
+  const accentColor = '#6366f1'; // indigo-500
 
   const handleFeatureClick = (data: any) => {
     setSelectedFeature(data.payload);
@@ -110,44 +120,50 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
   };
   
   const renderSummary = () => (
-    <div className="space-y-12 animate-fade-in">
+    <div className="space-y-8 animate-fade-in">
        <GuardedComponent data={metrics} name="Key Metrics">
-         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <MetricDisplay label="Accuracy" value={`${(metrics.accuracy * 100).toFixed(1)}%`} tooltip="How often the model is correct." />
-            <MetricDisplay label="Precision" value={`${(metrics.precision * 100).toFixed(1)}%`} tooltip="Of all positive predictions, how many were correct." />
-            <MetricDisplay label="Recall" value={`${(metrics.recall * 100).toFixed(1)}%`} tooltip="Of all actual positives, how many did the model find." />
-            <MetricDisplay label="F1 Score" value={metrics.f1.toFixed(2)} tooltip="A single score balancing precision and recall."/>
+         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <MetricDisplay label="Accuracy" value={`${(metrics.accuracy * 100).toFixed(1)}%`} tooltip="Proportion of correct predictions." />
+            <MetricDisplay label="Precision" value={`${(metrics.precision * 100).toFixed(1)}%`} tooltip="Correct positive predictions." />
+            <MetricDisplay label="Recall" value={`${(metrics.recall * 100).toFixed(1)}%`} tooltip="Actual positives identified." />
+            <MetricDisplay label="F1 Score" value={metrics.f1.toFixed(2)} tooltip="Harmonic mean of precision and recall."/>
         </div>
        </GuardedComponent>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2">
               <GuardedComponent data={featureImportance} name="Feature Importance">
-                <div className="bg-white/5 p-6 rounded-xl">
-                    <h3 className="text-lg font-bold text-white mb-4">Feature Importance</h3>
+                <Card>
+                    <h3 className="text-lg font-bold text-white mb-6">Feature Importance</h3>
                     <div style={{ width: '100%', height: 300 }}>
                         <ResponsiveContainer>
-                            <BarChart layout="vertical" data={featureImportance.slice().reverse()} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
+                            <BarChart layout="vertical" data={featureImportance.slice().reverse()} margin={{ top: 0, right: 30, left: 0, bottom: 0 }}>
                                 <XAxis type="number" hide />
-                                <YAxis dataKey="feature" type="category" tickLine={false} axisLine={false} tick={{ fill: tickColor, fontSize: 12 }} width={150} />
-                                <RechartsTooltip formatter={(value: number) => [`${(value * 100).toFixed(1)}%`, 'Importance']} cursor={{ fill: 'rgba(59, 130, 246, 0.1)' }} contentStyle={{ backgroundColor: tooltipBackgroundColor, borderColor: tooltipBorderColor, color: tickColor, borderRadius: '0.5rem' }} />
-                                <Bar dataKey="importance" radius={[0, 4, 4, 0]} onClick={handleFeatureClick} className="cursor-pointer">
+                                <YAxis dataKey="feature" type="category" tickLine={false} axisLine={false} tick={{ fill: tickColor, fontSize: 12, fontWeight: 500 }} width={140} />
+                                <RechartsTooltip formatter={(value: number) => [`${(value * 100).toFixed(1)}%`, 'Importance']} cursor={{ fill: 'rgba(99, 102, 241, 0.1)' }} contentStyle={tooltipStyle} />
+                                <Bar dataKey="importance" radius={[0, 6, 6, 0]} onClick={handleFeatureClick} className="cursor-pointer transition-opacity hover:opacity-80">
                                     {featureImportance.map((entry, index) => (<Cell key={`cell-${index}`} fill={accentColor} />))}
                                 </Bar>
                             </BarChart>
                         </ResponsiveContainer>
                     </div>
-                </div>
+                </Card>
               </GuardedComponent>
             </div>
-            <div className="bg-white/5 p-6 rounded-xl">
-                 <h3 className="text-lg font-bold text-white mb-4">Downloads</h3>
+            <Card className="h-full">
+                 <h3 className="text-lg font-bold text-white mb-6">Downloads</h3>
                     <div className="space-y-3">
-                        <button onClick={handleDownloadModel} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Model (.pkl)</button>
-                        <button onClick={handleDownloadPredictions} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Predictions (.csv)</button>
-                        <button onClick={handleDownloadReport} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Report (.json)</button>
+                        <button onClick={handleDownloadModel} className="w-full flex items-center gap-3 px-4 py-3 text-slate-300 rounded-xl bg-zinc-800/40 hover:bg-zinc-700/60 hover:text-white transition-all text-sm font-medium border border-transparent hover:border-white/10 group">
+                            <DownloadIcon className="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition-colors" /> Model Artifact (.pkl)
+                        </button>
+                        <button onClick={handleDownloadPredictions} className="w-full flex items-center gap-3 px-4 py-3 text-slate-300 rounded-xl bg-zinc-800/40 hover:bg-zinc-700/60 hover:text-white transition-all text-sm font-medium border border-transparent hover:border-white/10 group">
+                            <DownloadIcon className="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition-colors" /> Predictions (.csv)
+                        </button>
+                        <button onClick={handleDownloadReport} className="w-full flex items-center gap-3 px-4 py-3 text-slate-300 rounded-xl bg-zinc-800/40 hover:bg-zinc-700/60 hover:text-white transition-all text-sm font-medium border border-transparent hover:border-white/10 group">
+                            <DownloadIcon className="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition-colors" /> Full Report (.json)
+                        </button>
                     </div>
-            </div>
+            </Card>
         </div>
     </div>
   );
@@ -155,42 +171,71 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
   const renderPerformance = () => (
     <div className="space-y-8 animate-fade-in">
         <GuardedComponent data={confusionMatrix} name="Confusion Matrix">
-            <div>
-                <h3 className="text-lg font-bold text-white mb-2">Confusion Matrix</h3>
-                <p className="text-sm text-slate-400 mb-4 max-w-2xl">A breakdown of correct and incorrect predictions. Click a cell to inspect samples.</p>
-                <div className="inline-grid grid-cols-[auto_1fr_1fr] grid-rows-[auto_1fr_1fr] gap-2 items-center text-sm font-sans bg-black/20 p-2 rounded-lg">
-                    <div />
-                    <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: No</div>
-                    <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: Yes</div>
-                    
-                    <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: No</div>
-                    <div onClick={() => alert('Viewing True Negatives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div></div>
-                    <div onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div></div>
-                    
-                    <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: Yes</div>
-                    <div onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div></div>
-                    <div onClick={() => alert('Viewing True Positives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div></div>
+            <Card>
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6">
+                    <div>
+                        <h3 className="text-lg font-bold text-white">Confusion Matrix</h3>
+                        <p className="text-sm text-slate-400 mt-1">Breakdown of correct vs. incorrect predictions.</p>
+                    </div>
+                    <div className="flex items-center gap-4 text-xs text-slate-500">
+                        <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-emerald-500/20 border border-emerald-500/30"></div> Correct</div>
+                        <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-rose-500/20 border border-rose-500/30"></div> Incorrect</div>
+                    </div>
                 </div>
-            </div>
+
+                <div className="grid grid-cols-[auto_1fr_1fr] gap-3 items-center text-sm">
+                    {/* Headers */}
+                    <div className="text-center"></div>
+                    <div className="text-slate-500 font-medium text-center pb-2 uppercase text-[10px] tracking-wider">Predicted Negative</div>
+                    <div className="text-slate-500 font-medium text-center pb-2 uppercase text-[10px] tracking-wider">Predicted Positive</div>
+                    
+                    {/* Row 1: Actual Negative */}
+                    <div className="text-slate-500 font-medium pr-3 text-right uppercase text-[10px] tracking-wider whitespace-nowrap rotate-180 [writing-mode:vertical-lr] h-24 flex items-center justify-center">Actual Negative</div>
+                    
+                    <div onClick={() => alert('Viewing True Negatives')} className="relative h-24 bg-emerald-500/5 border border-emerald-500/10 rounded-xl p-4 cursor-pointer hover:bg-emerald-500/10 hover:border-emerald-500/30 transition-all group flex flex-col items-center justify-center">
+                        <div className="text-2xl font-bold text-emerald-100 group-hover:scale-110 transition-transform">{confusionMatrix.tn}</div>
+                        <div className="text-xs text-emerald-500/70 font-medium mt-1">True Negative</div>
+                    </div>
+
+                    <div onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="relative h-24 bg-rose-500/5 border border-rose-500/10 rounded-xl p-4 cursor-pointer hover:bg-rose-500/10 hover:border-rose-500/30 transition-all group flex flex-col items-center justify-center">
+                        <div className="text-2xl font-bold text-rose-100 group-hover:scale-110 transition-transform">{confusionMatrix.fp}</div>
+                        <div className="text-xs text-rose-500/70 font-medium mt-1">False Positive</div>
+                    </div>
+
+                    {/* Row 2: Actual Positive */}
+                    <div className="text-slate-500 font-medium pr-3 text-right uppercase text-[10px] tracking-wider whitespace-nowrap rotate-180 [writing-mode:vertical-lr] h-24 flex items-center justify-center">Actual Positive</div>
+
+                    <div onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="relative h-24 bg-rose-500/5 border border-rose-500/10 rounded-xl p-4 cursor-pointer hover:bg-rose-500/10 hover:border-rose-500/30 transition-all group flex flex-col items-center justify-center">
+                        <div className="text-2xl font-bold text-rose-100 group-hover:scale-110 transition-transform">{confusionMatrix.fn}</div>
+                        <div className="text-xs text-rose-500/70 font-medium mt-1">False Negative</div>
+                    </div>
+
+                    <div onClick={() => alert('Viewing True Positives')} className="relative h-24 bg-emerald-500/5 border border-emerald-500/10 rounded-xl p-4 cursor-pointer hover:bg-emerald-500/10 hover:border-emerald-500/30 transition-all group flex flex-col items-center justify-center">
+                        <div className="text-2xl font-bold text-emerald-100 group-hover:scale-110 transition-transform">{confusionMatrix.tp}</div>
+                        <div className="text-xs text-emerald-500/70 font-medium mt-1">True Positive</div>
+                    </div>
+                </div>
+            </Card>
         </GuardedComponent>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <GuardedComponent data={rocCurve} name="ROC Curve">
-                <div className="bg-white/5 p-6 rounded-xl">
+                <Card>
                      <h3 className="text-lg font-bold text-white mb-1">ROC Curve</h3>
-                     <p className="text-sm text-slate-400 mb-4">How well the model distinguishes classes.</p>
+                     <p className="text-sm text-slate-400 mb-6">Trade-off between true positive and false positive rates.</p>
                      <div style={{ width: '100%', height: 250 }}>
-                        <ResponsiveContainer><AreaChart data={rocCurve} margin={{ top: 5, right: 5, bottom: 5, left: -30 }}><XAxis dataKey={'fpr'} tick={{ fill: tickColor, fontSize: 12 }} axisLine={false} tickLine={false} /><YAxis tick={{ fill: tickColor, fontSize: 12 }} axisLine={false} tickLine={false} /><RechartsTooltip contentStyle={{ backgroundColor: tooltipBackgroundColor, borderColor: tooltipBorderColor, color: tickColor, borderRadius: '0.5rem' }} /><Area type="monotone" dataKey={'tpr'} stroke={accentColor} fill={accentColor} fillOpacity={0.2} strokeWidth={2} /></AreaChart></ResponsiveContainer>
+                        <ResponsiveContainer><AreaChart data={rocCurve} margin={{ top: 5, right: 5, bottom: 5, left: -20 }}><XAxis dataKey={'fpr'} tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} /><YAxis tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} /><RechartsTooltip contentStyle={tooltipStyle} /><Area type="monotone" dataKey={'tpr'} stroke={accentColor} fill={accentColor} fillOpacity={0.1} strokeWidth={2} /></AreaChart></ResponsiveContainer>
                      </div>
-                </div>
+                </Card>
             </GuardedComponent>
             <GuardedComponent data={prCurve} name="Precision-Recall Curve">
-                 <div className="bg-white/5 p-6 rounded-xl">
-                     <h3 className="text-lg font-bold text-white mb-1">Precision-Recall Curve</h3>
-                     <p className="text-sm text-slate-400 mb-4">The trade-off between precision and recall.</p>
+                 <Card>
+                     <h3 className="text-lg font-bold text-white mb-1">PR Curve</h3>
+                     <p className="text-sm text-slate-400 mb-6">Trade-off between precision and recall.</p>
                      <div style={{ width: '100%', height: 250 }}>
-                        <ResponsiveContainer><AreaChart data={prCurve} margin={{ top: 5, right: 5, bottom: 5, left: -30 }}><XAxis dataKey={'recall'} tick={{ fill: tickColor, fontSize: 12 }} axisLine={false} tickLine={false} /><YAxis tick={{ fill: tickColor, fontSize: 12 }} axisLine={false} tickLine={false} /><RechartsTooltip contentStyle={{ backgroundColor: tooltipBackgroundColor, borderColor: tooltipBorderColor, color: tickColor, borderRadius: '0.5rem' }} /><Area type="monotone" dataKey={'precision'} stroke={accentColor} fill={accentColor} fillOpacity={0.2} strokeWidth={2} /></AreaChart></ResponsiveContainer>
+                        <ResponsiveContainer><AreaChart data={prCurve} margin={{ top: 5, right: 5, bottom: 5, left: -20 }}><XAxis dataKey={'recall'} tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} /><YAxis tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} /><RechartsTooltip contentStyle={tooltipStyle} /><Area type="monotone" dataKey={'precision'} stroke={accentColor} fill={accentColor} fillOpacity={0.1} strokeWidth={2} /></AreaChart></ResponsiveContainer>
                      </div>
-                </div>
+                </Card>
             </GuardedComponent>
         </div>
     </div>
@@ -199,52 +244,48 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
   const renderTrainingHistory = () => (
     <div className="animate-fade-in">
       <GuardedComponent data={trainingHistory} name="Training History">
-        <div className="bg-white/5 p-6 rounded-xl">
-            <h3 className="text-lg font-bold text-white mb-1">Training History</h3>
-            <p className="text-sm text-slate-400 mb-4">How model performance changed during training.</p>
+        <Card>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6">
+                <div>
+                    <h3 className="text-lg font-bold text-white">Training History</h3>
+                    <p className="text-sm text-slate-400">Metric progression over epochs.</p>
+                </div>
+            </div>
+
             <div style={{ width: '100%', height: 350 }}>
               <ResponsiveContainer>
-                <LineChart data={trainingHistory} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-                  <XAxis dataKey="epoch" tick={{ fill: tickColor, fontSize: 12 }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fill: tickColor, fontSize: 12 }} domain={[0, 1]} axisLine={false} tickLine={false} />
-                  <RechartsTooltip contentStyle={{ backgroundColor: tooltipBackgroundColor, borderColor: tooltipBorderColor, color: tickColor, borderRadius: '0.5rem' }} formatter={(value: number) => value.toFixed(3)} />
-                  <Legend wrapperStyle={{fontSize: "12px", color: tickColor, bottom: -10 }} />
-                  <Line type="monotone" dataKey="accuracy" stroke="#10b981" dot={false} strokeWidth={2}/>
-                  <Line type="monotone" dataKey="precision" stroke="#8B5CF6" dot={false} strokeWidth={2}/>
-                  <Line type="monotone" dataKey="recall" stroke={accentColor} dot={false} strokeWidth={2}/>
-                  <Line type="monotone" dataKey="f1" stroke="#f59e0b" dot={false} strokeWidth={2}/>
+                <LineChart data={trainingHistory} margin={{ top: 5, right: 20, left: -20, bottom: 5 }}>
+                  <XAxis dataKey="epoch" tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fill: tickColor, fontSize: 11 }} domain={[0, 1]} axisLine={false} tickLine={false} />
+                  <RechartsTooltip contentStyle={tooltipStyle} formatter={(value: number) => value.toFixed(3)} />
+                  <Legend wrapperStyle={{fontSize: "12px", color: tickColor, bottom: -10 }} iconType="circle" />
+                  <Line type="monotone" dataKey="accuracy" stroke="#10b981" dot={false} strokeWidth={2} activeDot={{ r: 6 }} />
+                  <Line type="monotone" dataKey="precision" stroke="#8B5CF6" dot={false} strokeWidth={2} activeDot={{ r: 6 }} />
+                  <Line type="monotone" dataKey="recall" stroke={accentColor} dot={false} strokeWidth={2} activeDot={{ r: 6 }} />
+                  <Line type="monotone" dataKey="f1" stroke="#f59e0b" dot={false} strokeWidth={2} activeDot={{ r: 6 }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
              <GuardedComponent data={hyperparameters} name="Hyperparameters">
-                <div className="mt-6 border-t border-white/10 pt-4">
-                    <h4 className="font-semibold text-white mb-2">Hyperparameters</h4>
-                    <div className="flex flex-col sm:flex-row sm:space-x-6 space-y-2 sm:space-y-0 text-sm">
-                        <div><span className="text-slate-400">Epochs:</span> <span className="font-mono text-white">{hyperparameters.epochs}</span></div>
-                        <div><span className="text-slate-400">Learning Rate:</span> <span className="font-mono text-white">{hyperparameters.learningRate}</span></div>
-                        <div><span className="text-slate-400">Batch Size:</span> <span className="font-mono text-white">{hyperparameters.batchSize}</span></div>
-                    </div>
+                <div className="mt-8 pt-6 border-t border-white/5 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div><span className="text-slate-500 text-xs uppercase tracking-wider block mb-1">Epochs</span> <span className="text-xl font-mono text-white">{hyperparameters.epochs}</span></div>
+                    <div><span className="text-slate-500 text-xs uppercase tracking-wider block mb-1">Learning Rate</span> <span className="text-xl font-mono text-white">{hyperparameters.learningRate}</span></div>
+                    <div><span className="text-slate-500 text-xs uppercase tracking-wider block mb-1">Batch Size</span> <span className="text-xl font-mono text-white">{hyperparameters.batchSize}</span></div>
                 </div>
             </GuardedComponent>
-        </div>
+        </Card>
       </GuardedComponent>
     </div>
   );
 
   return (
-    <div className="space-y-8 animate-fade-in">
-      <section className="text-center">
-        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-1 tracking-tight">Model Report</h2>
-        <p className="text-slate-400 max-w-2xl mx-auto">An overview of your model's performance and characteristics.</p>
+    <div className="space-y-8 animate-fade-in pb-12">
+      <section className="flex flex-col items-center text-center space-y-4 pt-4">
+        <h2 className="text-3xl font-bold text-white tracking-tight">Training Results</h2>
+        <TabControl activeTab={activeTab} onChange={setActiveTab} />
       </section>
-      
-      <div className="flex items-center justify-center space-x-2 border-b border-white/10">
-        <TabButton active={activeTab === 'summary'} onClick={() => setActiveTab('summary')}>Summary</TabButton>
-        <TabButton active={activeTab === 'performance'} onClick={() => setActiveTab('performance')}>Performance</TabButton>
-        <TabButton active={activeTab === 'training'} onClick={() => setActiveTab('training')}>Training</TabButton>
-      </div>
 
-      <div className="pt-4">
+      <div className="pt-2">
         {renderContent()}
       </div>
 

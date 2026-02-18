@@ -21,16 +21,17 @@ interface ExampleUseCasesProps {
 
 const ExampleUseCases: React.FC<ExampleUseCasesProps> = ({ onSendMessage }) => {
   return (
-    <div className="px-4 sm:px-8 pb-4 sm:pb-8 animate-fade-in" style={{ animationDelay: '200ms' }}>
-      <p className="text-sm text-slate-400 mb-4">Or, try an example:</p>
-      <div className="flex flex-wrap gap-3">
+    <div className="px-4 sm:px-8 pb-4 sm:pb-6 animate-fade-in w-full max-w-3xl mx-auto" style={{ animationDelay: '200ms' }}>
+      <p className="text-xs font-medium uppercase tracking-wider text-slate-500 mb-3 ml-1">Try an example</p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {suggestions.map((s) => (
           <button
             key={s.title}
             onClick={() => onSendMessage(s.prompt)}
-            className="group bg-white/5 border border-transparent rounded-lg px-4 py-2 hover:bg-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer text-left text-slate-300 text-sm"
+            className="group relative bg-zinc-800/40 hover:bg-zinc-800/80 backdrop-blur-sm border border-white/5 hover:border-indigo-500/30 rounded-xl px-4 py-3 transition-all duration-300 cursor-pointer text-left hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20"
           >
-            {s.title}
+            <span className="block text-slate-200 font-medium text-sm mb-0.5 group-hover:text-indigo-300 transition-colors">{s.title}</span>
+            <span className="block text-slate-500 text-xs line-clamp-1 group-hover:text-slate-400 transition-colors">{s.prompt}</span>
           </button>
         ))}
       </div>
