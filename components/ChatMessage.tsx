@@ -1,8 +1,10 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Sender, type Message } from '../types';
 import MLBuddyAvatar from './MLBuddyAvatar';
 import AlertTriangleIcon from './icons/AlertTriangleIcon';
+import CopyIcon from './icons/CopyIcon';
+import CheckIcon from './icons/CheckIcon';
 
 interface ChatMessageProps {
   message: Message;
@@ -15,8 +17,19 @@ const BlinkingCursor: React.FC = () => (
 );
 
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }) => {
+  const [isCopied, setIsCopied] = useState(false);
   const isUser = message.sender === Sender.User;
   const isError = message.isError ?? false;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(message.text);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
+  };
 
   const getBubbleClasses = () => {
     if (isUser) {
@@ -25,12 +38,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
     if (isError) {
         return 'bg-red-900/20 border border-red-500/30 text-red-300';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    return 'bg-[#1C1C1C] text-slate-200 pr-12'; // Added right padding for copy button
   };
   
   return (
     <div 
-        className={`flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in`}
+        className={`flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in group`}
         style={style}
     >
       {!isUser && (
@@ -46,6 +59,20 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
               <div className="absolute -left-2 -top-2 p-1 bg-[#141414] rounded-full">
                   <AlertTriangleIcon className="w-4 h-4 text-red-400" />
               </div>
+          )}
+          {!isUser && !isError && (
+            <button
+              onClick={handleCopy}
+              className="absolute top-2 right-2 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all duration-200"
+              aria-label={isCopied ? "Copied" : "Copy response"}
+              title="Copy to clipboard"
+            >
+              {isCopied ? (
+                <CheckIcon className="w-4 h-4 text-green-400" />
+              ) : (
+                <CopyIcon className="w-4 h-4" />
+              )}
+            </button>
           )}
           <p className="whitespace-pre-wrap break-words">
             {message.text}
