@@ -15,6 +15,15 @@ const mockFalseNegatives = [
     { id: 234, age: 55, income: 120000, usage_frequency: 15, last_purchase_days_ago: 12, support_tickets: 0, actual: 1, predicted: 0 },
     { id: 821, age: 41, income: 95000, usage_frequency: 25, last_purchase_days_ago: 5, support_tickets: 1, actual: 1, predicted: 0 },
 ];
+const mockTruePositives = [
+    { id: 101, age: 45, income: 80000, usage_frequency: 12, last_purchase_days_ago: 10, support_tickets: 1, actual: 1, predicted: 1},
+    { id: 102, age: 32, income: 65000, usage_frequency: 8, last_purchase_days_ago: 30, support_tickets: 0, actual: 1, predicted: 1 },
+];
+const mockTrueNegatives = [
+    { id: 201, age: 29, income: 45000, usage_frequency: 3, last_purchase_days_ago: 90, support_tickets: 2, actual: 0, predicted: 0},
+    { id: 202, age: 52, income: 110000, usage_frequency: 20, last_purchase_days_ago: 5, support_tickets: 0, actual: 0, predicted: 0 },
+];
+
 const modalHeaders = ["ID", "Age", "Income", "Usage", "Last Purchase", "Tickets", "Actual", "Predicted"];
 
 
@@ -164,12 +173,12 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
                     <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: Yes</div>
                     
                     <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: No</div>
-                    <div onClick={() => alert('Viewing True Negatives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div></div>
-                    <div onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div></div>
+                    <button type="button" aria-label={`View ${confusionMatrix.tn} True Negatives`} onClick={() => handleConfusionClick('True Negatives', mockTrueNegatives)} className="w-full h-full bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div></button>
+                    <button type="button" aria-label={`View ${confusionMatrix.fp} False Positives`} onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="w-full h-full bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div></button>
                     
                     <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: Yes</div>
-                    <div onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div></div>
-                    <div onClick={() => alert('Viewing True Positives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div></div>
+                    <button type="button" aria-label={`View ${confusionMatrix.fn} False Negatives`} onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="w-full h-full bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div></button>
+                    <button type="button" aria-label={`View ${confusionMatrix.tp} True Positives`} onClick={() => handleConfusionClick('True Positives', mockTruePositives)} className="w-full h-full bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div></button>
                 </div>
             </div>
         </GuardedComponent>
