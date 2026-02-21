@@ -15,10 +15,16 @@ interface ChatPanelProps {
 }
 
 const WelcomeCard: React.FC = () => (
-    <div className="text-center p-8 animate-fade-in">
-        <MLBuddyIcon className="w-12 h-12 text-white/80 mx-auto mb-6"/>
-        <h1 className="text-white text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Welcome to ML Buddy</h1>
-        <p className="text-slate-400 max-w-xs sm:max-w-sm mx-auto">Describe your goal or upload a CSV to begin building your model.</p>
+    <div className="text-center p-8 animate-fade-in flex flex-col items-center justify-center min-h-[400px]">
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 flex items-center justify-center mb-8 border border-white/5 shadow-2xl shadow-indigo-500/10">
+            <MLBuddyIcon className="w-8 h-8 text-indigo-400"/>
+        </div>
+        <h1 className="text-white text-4xl sm:text-5xl font-bold mb-4 tracking-tight bg-gradient-to-br from-white to-zinc-500 bg-clip-text text-transparent">ML Buddy</h1>
+        <p className="text-zinc-400 text-lg max-w-md mx-auto leading-relaxed">
+            Your AI companion for building machine learning models.
+            <br className="hidden sm:block"/>
+            Describe your goal or upload data to start.
+        </p>
     </div>
 );
 
@@ -63,15 +69,17 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
   }, [onChatScroll]);
 
   return (
-    <div className="flex h-full flex-col bg-transparent">
-      <div ref={scrollRef} className={`flex-1 overflow-y-auto p-4 sm:p-8 space-y-6 sm:space-y-8 ${showWelcome ? 'flex flex-col justify-center' : ''}`}>
+    <div className="flex h-full flex-col bg-transparent relative">
+      <div ref={scrollRef} className={`flex-1 overflow-y-auto px-4 sm:px-8 pt-24 pb-6 space-y-8 scroll-smooth ${showWelcome ? 'flex flex-col items-center justify-center' : ''}`}>
         {showWelcome && <WelcomeCard />}
         {messages.map((msg, index) => (
           <ChatMessage key={msg.id} message={msg} isStreaming={isStreaming && index === messages.length - 1} style={{ animationDelay: `${Math.min(index * 100, 500)}ms` }} />
         ))}
+        <div className="h-4" /> {/* Spacer */}
       </div>
-      {!hasDataset && messages.length === 0 && <ExampleUseCases onSendMessage={onSendMessage} />}
-      <div className="border-t border-white/5 p-4 bg-black/10">
+
+      <div className="px-4 pb-6 sm:px-8 pt-2 bg-gradient-to-t from-[#09090b] via-[#09090b]/80 to-transparent">
+        {!hasDataset && messages.length === 0 && <ExampleUseCases onSendMessage={onSendMessage} />}
         <ChatInput onSendMessage={onSendMessage} onFileUpload={onFileUpload} isStreaming={isStreaming} hasDataset={hasDataset} />
       </div>
     </div>
