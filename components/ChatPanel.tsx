@@ -15,10 +15,20 @@ interface ChatPanelProps {
 }
 
 const WelcomeCard: React.FC = () => (
-    <div className="text-center p-8 animate-fade-in">
-        <MLBuddyIcon className="w-12 h-12 text-white/80 mx-auto mb-6"/>
-        <h1 className="text-white text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Welcome to ML Buddy</h1>
-        <p className="text-slate-400 max-w-xs sm:max-w-sm mx-auto">Describe your goal or upload a CSV to begin building your model.</p>
+    <div className="text-center p-8 animate-fade-in flex flex-col items-center justify-center h-full">
+        <div className="relative mb-8 group">
+            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-violet-600 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+            <div className="relative bg-zinc-900 ring-1 ring-white/10 rounded-full p-4">
+                <MLBuddyIcon className="w-12 h-12 text-white/90"/>
+            </div>
+        </div>
+        <h1 className="text-white text-4xl sm:text-5xl font-bold mb-4 tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
+            ML Buddy
+        </h1>
+        <p className="text-slate-400 text-lg max-w-md mx-auto leading-relaxed">
+            Your AI-powered data science companion. <br/>
+            <span className="text-slate-500 text-sm">Upload a dataset or describe your goal to start.</span>
+        </p>
     </div>
 );
 
@@ -53,8 +63,6 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
     };
     
     scrollElement.addEventListener('scroll', handleScroll, { passive: true });
-    
-    // Check initial scroll position in case of re-render
     handleScroll();
 
     return () => {
@@ -63,16 +71,37 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
   }, [onChatScroll]);
 
   return (
-    <div className="flex h-full flex-col bg-transparent">
-      <div ref={scrollRef} className={`flex-1 overflow-y-auto p-4 sm:p-8 space-y-6 sm:space-y-8 ${showWelcome ? 'flex flex-col justify-center' : ''}`}>
+    <div className="relative flex h-full flex-col bg-transparent overflow-hidden">
+      {/* Messages Area */}
+      <div
+        ref={scrollRef}
+        className={`flex-1 overflow-y-auto px-4 sm:px-8 pt-24 pb-32 scroll-smooth ${showWelcome ? 'flex flex-col justify-center' : ''}`}
+      >
         {showWelcome && <WelcomeCard />}
-        {messages.map((msg, index) => (
-          <ChatMessage key={msg.id} message={msg} isStreaming={isStreaming && index === messages.length - 1} style={{ animationDelay: `${Math.min(index * 100, 500)}ms` }} />
-        ))}
+
+        <div className="space-y-6 max-w-3xl mx-auto w-full">
+            {messages.map((msg, index) => (
+            <ChatMessage
+                key={msg.id}
+                message={msg}
+                isStreaming={isStreaming && index === messages.length - 1}
+                style={{ animationDelay: `${Math.min(index * 100, 500)}ms` }}
+            />
+            ))}
+        </div>
       </div>
-      {!hasDataset && messages.length === 0 && <ExampleUseCases onSendMessage={onSendMessage} />}
-      <div className="border-t border-white/5 p-4 bg-black/10">
-        <ChatInput onSendMessage={onSendMessage} onFileUpload={onFileUpload} isStreaming={isStreaming} hasDataset={hasDataset} />
+
+      {/* Floating Input Area */}
+      <div className="absolute bottom-0 left-0 right-0 z-20 px-4 sm:px-8 pb-6 pt-12 bg-gradient-to-t from-zinc-950 via-zinc-950/90 to-transparent pointer-events-none">
+        <div className="max-w-3xl mx-auto w-full pointer-events-auto space-y-4">
+             {!hasDataset && messages.length === 0 && <ExampleUseCases onSendMessage={onSendMessage} />}
+            <ChatInput
+                onSendMessage={onSendMessage}
+                onFileUpload={onFileUpload}
+                isStreaming={isStreaming}
+                hasDataset={hasDataset}
+            />
+        </div>
       </div>
     </div>
   );

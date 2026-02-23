@@ -11,7 +11,7 @@ interface ChatMessageProps {
 }
 
 const BlinkingCursor: React.FC = () => (
-    <span className="inline-block w-0.5 h-5 bg-slate-400 animate-pulse ml-1 translate-y-0.5"></span>
+    <span className="inline-block w-0.5 h-5 bg-indigo-400 animate-pulse ml-0.5 align-middle"></span>
 );
 
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }) => {
@@ -20,38 +20,40 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
 
   const getBubbleClasses = () => {
     if (isUser) {
-        return 'bg-blue-600 text-white';
+        return 'bg-gradient-to-r from-indigo-600 to-violet-600 shadow-lg shadow-indigo-500/20 text-white rounded-br-sm';
     }
     if (isError) {
-        return 'bg-red-900/20 border border-red-500/30 text-red-300';
+        return 'bg-red-900/10 border border-red-500/20 text-red-200 backdrop-blur-sm';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    // Glassmorphic AI bubble
+    return 'bg-zinc-800/50 backdrop-blur-sm border border-white/5 text-slate-200 rounded-bl-sm';
   };
   
   return (
     <div 
-        className={`flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in`}
+        className={`flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in group`}
         style={style}
     >
       {!isUser && (
-        <div className="flex-shrink-0">
+        <div className="flex-shrink-0 pt-1">
             <MLBuddyAvatar />
         </div>
       )}
-      <div className={`flex-1 max-w-md sm:max-w-lg lg:max-w-2xl ${isUser ? 'flex justify-end' : ''}`}>
+      <div className={`flex flex-col ${isUser ? 'items-end' : 'items-start'} max-w-[85%] sm:max-w-lg lg:max-w-2xl`}>
         <div
-          className={`relative rounded-2xl px-5 py-3 text-base ${getBubbleClasses()}`}
+          className={`relative rounded-2xl px-5 py-3.5 text-[15px] leading-relaxed shadow-sm ${getBubbleClasses()}`}
         >
           {isError && (
-              <div className="absolute -left-2 -top-2 p-1 bg-[#141414] rounded-full">
+              <div className="absolute -left-2 -top-2 p-1 bg-[#141414] rounded-full ring-1 ring-red-500/30">
                   <AlertTriangleIcon className="w-4 h-4 text-red-400" />
               </div>
           )}
-          <p className="whitespace-pre-wrap break-words">
+          <div className="whitespace-pre-wrap break-words">
             {message.text}
             {isStreaming && !isError && <BlinkingCursor />}
-          </p>
+          </div>
         </div>
+        {/* Copy button or actions could go here, visible on group-hover */}
       </div>
     </div>
   );
