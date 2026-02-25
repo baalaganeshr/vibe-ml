@@ -35,7 +35,7 @@ const PreviewPanel: React.FC<PreviewPanelProps> = ({
   };
 
   return (
-    <div className="h-full w-full bg-transparent p-4 sm:p-6 overflow-y-auto">
+    <div className="h-full w-full bg-transparent p-4 sm:p-6 overflow-y-auto pt-20 sm:pt-24">
       {renderContent()}
     </div>
   );
