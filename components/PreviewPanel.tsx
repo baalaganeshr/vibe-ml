@@ -27,7 +27,7 @@ const PreviewPanel: React.FC<PreviewPanelProps> = ({
       case PanelState.Training:
         return <TrainingProgress onComplete={onTrainingComplete} dataset={dataset} targetVariable={targetVariable} />;
       case PanelState.Results:
-        return results ? <ResultsPanel results={results} /> : <p>No results yet.</p>;
+        return results ? <ResultsPanel results={results} /> : <p className="text-center pt-24 text-zinc-500">No results yet.</p>;
       case PanelState.Upload:
       default:
         return <FileUploadPrompt />;
@@ -35,7 +35,7 @@ const PreviewPanel: React.FC<PreviewPanelProps> = ({
   };
 
   return (
-    <div className="h-full w-full bg-transparent p-4 sm:p-6 overflow-y-auto">
+    <div className="h-full w-full bg-transparent overflow-y-auto relative custom-scrollbar">
       {renderContent()}
     </div>
   );
