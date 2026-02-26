@@ -82,7 +82,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="bg-[#1C1C1C] rounded-xl p-2 flex items-start gap-2 border border-white/10">
+      <form onSubmit={handleSubmit} className="bg-[#1C1C1C] rounded-xl p-2 flex items-start gap-2 border border-white/10 transition-all duration-200 focus-within:ring-2 focus-within:ring-blue-500/50 focus-within:border-blue-500">
         <button
           type="button"
           onClick={handleUploadClick}
@@ -107,6 +107,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
               ? "What do you want to predict? e.g., 'churn'" 
               : "Describe your goal or upload data..."
           }
+          aria-label="Message input"
           className="flex-1 resize-none bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none max-h-32 pt-1.5"
           rows={1}
           disabled={isStreaming}
