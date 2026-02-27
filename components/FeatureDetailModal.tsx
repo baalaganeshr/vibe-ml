@@ -65,17 +65,17 @@ const FeatureDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, feature }) 
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 animate-fade-in-fast"
+      className="fixed inset-0 bg-zinc-950/80 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in-fast"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
       <div
-        className="bg-[#141414] border border-white/10 rounded-xl w-full max-w-2xl max-h-[80vh] flex flex-col m-4"
+        className="bg-zinc-900/95 border border-white/10 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col m-4 backdrop-blur-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex justify-between items-center p-4 border-b border-white/10 flex-shrink-0">
+        <div className="flex justify-between items-center p-6 border-b border-white/5 flex-shrink-0">
           <h3 id="modal-title" className="text-lg font-semibold text-white">
             Feature: <span className="text-blue-400">{featureTitle}</span>
           </h3>
@@ -90,9 +90,9 @@ const FeatureDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, feature }) 
           </button>
         </div>
 
-        <div className="overflow-y-auto p-6 space-y-6">
+        <div className="overflow-y-auto p-6 space-y-8">
           <div>
-            <p className="text-sm text-slate-400">Importance Score</p>
+            <p className="text-sm font-medium text-slate-400 mb-1">Importance Score</p>
             <p className="text-2xl font-bold text-white">{(feature.importance * 100).toFixed(2)}%</p>
           </div>
           <div>

@@ -87,12 +87,12 @@ const FileUploadModal: React.FC<ModalProps> = ({ isOpen, onClose, file, onUpload
   if (validationError) {
     return (
       <div
-        className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 animate-fade-in-fast"
+        className="fixed inset-0 bg-zinc-950/80 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in-fast"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
       >
-        <div className="bg-[#111111] border border-white/10 rounded-xl w-full max-w-md m-4">
+        <div className="bg-zinc-900/95 border border-white/10 rounded-2xl shadow-2xl w-full max-w-md m-4 backdrop-blur-xl">
           <div className="p-6">
             <h3 id="modal-title" className="text-lg font-semibold text-white mb-6">
               Upload Error
@@ -143,12 +143,12 @@ const FileUploadModal: React.FC<ModalProps> = ({ isOpen, onClose, file, onUpload
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 animate-fade-in-fast"
+      className="fixed inset-0 bg-zinc-950/80 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in-fast"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      <div className="bg-[#111111] border border-white/10 rounded-xl w-full max-w-md m-4">
+      <div className="bg-zinc-900/95 border border-white/10 rounded-2xl shadow-2xl w-full max-w-md m-4 backdrop-blur-xl">
         <div className="p-6">
           <h3 id="modal-title" className="text-lg font-semibold text-white mb-6">
             Uploading File
