@@ -17,19 +17,19 @@ const ConfusionMatrixDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, tit
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 animate-fade-in-fast"
+      className="fixed inset-0 bg-zinc-950/80 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in-fast"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
       <div
-        className="bg-[#111111] border border-white/10 rounded-xl w-full max-w-3xl max-h-[80vh] flex flex-col m-4"
+        className="bg-zinc-900/95 border border-white/10 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[80vh] flex flex-col m-4 backdrop-blur-xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex justify-between items-center p-4 border-b border-white/10">
-          <h3 id="modal-title" className="text-lg font-semibold text-white">{title} ({data.length} samples)</h3>
+        <div className="flex justify-between items-center p-6 border-b border-white/5">
+          <h3 id="modal-title" className="text-lg font-semibold text-white tracking-tight">{title} <span className="text-slate-400 font-normal text-sm ml-2">({data.length} samples)</span></h3>
           <button
             onClick={onClose}
             className="p-1 rounded-full text-slate-400 hover:bg-white/10"
@@ -54,11 +54,11 @@ const ConfusionMatrixDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, tit
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10">
+              <tbody className="divide-y divide-white/5">
                 {data.map((row, i) => (
-                  <tr key={i} className="hover:bg-white/5">
+                  <tr key={i} className="hover:bg-white/5 transition-colors">
                     {Object.values(row).map((cell, j) => (
-                      <td key={j} className="px-6 py-4 whitespace-nowrap text-sm text-slate-200">
+                      <td key={j} className="px-6 py-4 whitespace-nowrap text-sm text-slate-300">
                         {cell}
                       </td>
                     ))}
