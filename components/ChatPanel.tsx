@@ -17,7 +17,7 @@ interface ChatPanelProps {
 const WelcomeCard: React.FC = () => (
     <div className="text-center p-8 animate-fade-in">
         <MLBuddyIcon className="w-12 h-12 text-white/80 mx-auto mb-6"/>
-        <h1 className="text-white text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Welcome to ML Buddy</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">Welcome to ML Buddy</h1>
         <p className="text-slate-400 max-w-xs sm:max-w-sm mx-auto">Describe your goal or upload a CSV to begin building your model.</p>
     </div>
 );
@@ -64,14 +64,14 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
 
   return (
     <div className="flex h-full flex-col bg-transparent">
-      <div ref={scrollRef} className={`flex-1 overflow-y-auto p-4 sm:p-8 space-y-6 sm:space-y-8 ${showWelcome ? 'flex flex-col justify-center' : ''}`}>
+      <div ref={scrollRef} className={`flex-1 overflow-y-auto pt-24 pb-4 px-4 sm:px-8 space-y-6 sm:space-y-8 ${showWelcome ? 'flex flex-col justify-center' : ''}`}>
         {showWelcome && <WelcomeCard />}
         {messages.map((msg, index) => (
           <ChatMessage key={msg.id} message={msg} isStreaming={isStreaming && index === messages.length - 1} style={{ animationDelay: `${Math.min(index * 100, 500)}ms` }} />
         ))}
       </div>
       {!hasDataset && messages.length === 0 && <ExampleUseCases onSendMessage={onSendMessage} />}
-      <div className="border-t border-white/5 p-4 bg-black/10">
+      <div className="pb-6 px-4">
         <ChatInput onSendMessage={onSendMessage} onFileUpload={onFileUpload} isStreaming={isStreaming} hasDataset={hasDataset} />
       </div>
     </div>

@@ -1,8 +1,10 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Sender, type Message } from '../types';
 import MLBuddyAvatar from './MLBuddyAvatar';
 import AlertTriangleIcon from './icons/AlertTriangleIcon';
+import CopyIcon from './icons/CopyIcon';
+import CheckIcon from './icons/CheckIcon';
 
 interface ChatMessageProps {
   message: Message;
@@ -17,24 +19,35 @@ const BlinkingCursor: React.FC = () => (
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }) => {
   const isUser = message.sender === Sender.User;
   const isError = message.isError ?? false;
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(message.text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
+  };
 
   const getBubbleClasses = () => {
     if (isUser) {
-        return 'bg-blue-600 text-white';
+        return 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md';
     }
     if (isError) {
         return 'bg-red-900/20 border border-red-500/30 text-red-300';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    return 'bg-zinc-800/50 backdrop-blur-sm border border-white/5 text-slate-200 pr-12 shadow-sm';
   };
   
   return (
     <div 
-        className={`flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in`}
+        className={`group flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in`}
         style={style}
     >
       {!isUser && (
-        <div className="flex-shrink-0">
+        <div className="flex-shrink-0 mt-1">
             <MLBuddyAvatar />
         </div>
       )}
@@ -47,10 +60,21 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
                   <AlertTriangleIcon className="w-4 h-4 text-red-400" />
               </div>
           )}
-          <p className="whitespace-pre-wrap break-words">
+          <p className="whitespace-pre-wrap break-words leading-relaxed">
             {message.text}
             {isStreaming && !isError && <BlinkingCursor />}
           </p>
+
+          {!isUser && !isError && !isStreaming && (
+             <button
+                onClick={handleCopy}
+                className="absolute right-2 top-2 p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                aria-label="Copy to clipboard"
+                title="Copy to clipboard"
+             >
+                {copied ? <CheckIcon className="w-4 h-4 text-emerald-400" /> : <CopyIcon className="w-4 h-4" />}
+             </button>
+          )}
         </div>
       </div>
     </div>
