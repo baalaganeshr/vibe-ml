@@ -1,0 +1,3 @@
+## 2024-05-24 - Invisible UX for Secondary Actions
+**Learning:** Secondary utility actions (like copy buttons) work best with an 'Invisible UX' pattern. They should be absolutely positioned and visible only on container hover (`group-hover:opacity-100`) or focus.
+**Action:** Always wrap the parent container with `group`, use `opacity-0` by default on the utility action, and apply `group-hover:opacity-100 focus:opacity-100 focus-visible:ring-2` to ensure visibility and accessibility. Also ensure the text container has sufficient padding (e.g., `pr-12`) to prevent text overlap.
