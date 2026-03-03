@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessible Suggestion Chips
+**Learning:** Adding `aria-label` to an interactive element (like a button) that already has visible text (its content) overrides the visible text for screen readers. If the `aria-label` doesn't contain the exact visible text, it causes a WCAG 2.5.3 (Label in Name) violation and breaks Voice Control software.
+**Action:** When adding a tooltip or expanded description to a button with visible text, use the native `title` attribute or `aria-describedby` instead of `aria-label` to ensure the visible text remains the primary accessible name.
