@@ -23,8 +23,24 @@
 <style>
   body {
     font-family: 'Inter', sans-serif;
-    background-color: #050505;
-    background-image: radial-gradient(circle at top, rgba(255, 255, 255, 0.04) 0%, transparent 40%);
+    background-color: #09090b;
+    background-image: radial-gradient(circle at top center, #18181b 0%, #09090b 100%);
+  }
+
+  /* Custom Scrollbar matching zinc palette */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #09090b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
   }
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px) scale(0.98); }
@@ -42,7 +58,7 @@
   }
 </style>
 </head>
-  <body class="bg-[#050505]">
+  <body class="bg-zinc-950 text-zinc-200 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
