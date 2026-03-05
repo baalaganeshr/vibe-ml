@@ -81,8 +81,8 @@ const ChatInput: React.FC<ChatInputProps> = ({
   };
 
   return (
-    <div>
-      <form onSubmit={handleSubmit} className="bg-[#1C1C1C] rounded-xl p-2 flex items-start gap-2 border border-white/10">
+    <div className="w-full">
+      <form onSubmit={handleSubmit} className="bg-zinc-900/80 backdrop-blur-md rounded-[2rem] p-2 flex items-start gap-2 border border-white/5 shadow-xl">
         <button
           type="button"
           onClick={handleUploadClick}

@@ -52,13 +52,14 @@ const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }>
 
 const TabButton: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({ active, onClick, children }) => (
     <button
-        onClick={onClick}
-        className={`px-4 py-2 text-sm font-medium transition-colors relative ${
-            active ? 'text-white' : 'text-slate-400 hover:text-white'
-        }`}
+      onClick={onClick}
+      className={`px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+        active
+          ? 'bg-zinc-800 text-white shadow-sm'
+          : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+      }`}
     >
-        {children}
-        {active && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full"></div>}
+      {children}
     </button>
 );
 
@@ -164,12 +165,12 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
                     <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: Yes</div>
                     
                     <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: No</div>
-                    <div onClick={() => alert('Viewing True Negatives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div></div>
-                    <div onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div></div>
+                    <button type="button" aria-label="View True Negatives" onClick={() => alert('Viewing True Negatives')} className="bg-emerald-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-emerald-500/20 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ring-offset-black"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-emerald-300">True Negative</div></button>
+                    <button type="button" aria-label="View False Positives" onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-rose-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-rose-500/20 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ring-offset-black"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-rose-300">False Positive</div></button>
                     
                     <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: Yes</div>
-                    <div onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div></div>
-                    <div onClick={() => alert('Viewing True Positives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div></div>
+                    <button type="button" aria-label="View False Negatives" onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-rose-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-rose-500/20 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ring-offset-black"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-rose-300">False Negative</div></button>
+                    <button type="button" aria-label="View True Positives" onClick={() => alert('Viewing True Positives')} className="bg-emerald-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-emerald-500/20 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ring-offset-black"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-emerald-300">True Positive</div></button>
                 </div>
             </div>
         </GuardedComponent>
