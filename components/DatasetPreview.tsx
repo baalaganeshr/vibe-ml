@@ -7,7 +7,7 @@ interface DatasetPreviewProps {
 
 const DatasetPreview: React.FC<DatasetPreviewProps> = ({ dataset }) => {
   return (
-    <div className="animate-fade-in h-full flex flex-col">
+    <div className="animate-fade-in h-full flex flex-col pt-24">
       <h2 className="text-xl sm:text-2xl font-bold text-white mb-1">Data Preview</h2>
       <p className="text-slate-400 mb-6">A sample of your uploaded data.</p>
       
