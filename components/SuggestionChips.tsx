@@ -27,8 +27,11 @@ const ExampleUseCases: React.FC<ExampleUseCasesProps> = ({ onSendMessage }) => {
         {suggestions.map((s) => (
           <button
             key={s.title}
+            type="button"
             onClick={() => onSendMessage(s.prompt)}
-            className="group bg-white/5 border border-transparent rounded-lg px-4 py-2 hover:bg-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer text-left text-slate-300 text-sm"
+            className="group bg-white/5 border border-transparent rounded-lg px-4 py-2 hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer text-left text-slate-300 text-sm focus-visible:ring-2 focus-visible:ring-indigo-500 outline-none"
+            aria-label={`Use example: ${s.title}`}
+            title={s.prompt}
           >
             {s.title}
           </button>
