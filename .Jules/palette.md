@@ -1,0 +1,3 @@
+## 2026-03-11 - Invisible UX for Secondary Actions
+**Learning:** Secondary utility actions (like copy buttons) that are constantly visible clutter the chat interface and reduce readability. However, hiding them completely impairs accessibility. The 'Invisible UX' pattern (opacity-0 by default, opacity-100 on group-hover or focus-within/focus-visible) strikes the perfect balance between a clean reading experience and accessible utility.
+**Action:** When adding secondary utilities to repeated UI elements (like chat bubbles or list items), make them visible only on hover of the container or focus of the element itself to maintain a clean UI without sacrificing accessibility.
