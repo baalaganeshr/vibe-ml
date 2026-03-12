@@ -81,8 +81,8 @@ const ChatInput: React.FC<ChatInputProps> = ({
   };
 
   return (
-    <div>
-      <form onSubmit={handleSubmit} className="bg-[#1C1C1C] rounded-xl p-2 flex items-start gap-2 border border-white/10">
+    <div className="w-full max-w-3xl mx-auto shadow-2xl">
+      <form onSubmit={handleSubmit} className="bg-zinc-900/80 backdrop-blur-md rounded-[2rem] p-2 flex items-start gap-2 border border-white/10 shadow-lg">
         <button
           type="button"
           onClick={handleUploadClick}
@@ -114,7 +114,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
         <button
           type="submit"
           disabled={!text.trim() || isStreaming}
-          className="w-9 h-9 flex-shrink-0 rounded-lg bg-blue-600 flex items-center justify-center text-white disabled:opacity-50 disabled:bg-slate-700 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-105 active:scale-95"
+          className="w-10 h-10 flex-shrink-0 rounded-full bg-blue-600 flex items-center justify-center text-white disabled:opacity-50 disabled:bg-slate-700 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-105 active:scale-95"
           aria-label="Send message"
         >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg>
