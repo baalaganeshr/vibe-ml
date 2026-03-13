@@ -32,7 +32,7 @@ const SplitLayout: React.FC<SplitLayoutProps> = ({ left, right }) => {
     if (isDragging && containerRef.current) {
       const containerRect = containerRef.current.getBoundingClientRect();
       const newLeftWidth = ((e.clientX - containerRect.left) / containerRect.width) * 100;
-      if (newLeftWidth > 30 && newLeftWidth < 70) { // Constraints
+      if (newLeftWidth > 25 && newLeftWidth < 75) { // Constraints
         setLeftWidth(newLeftWidth);
       }
     }
@@ -53,7 +53,7 @@ const SplitLayout: React.FC<SplitLayoutProps> = ({ left, right }) => {
     <div ref={containerRef} className="flex h-full w-full flex-col md:flex-row">
       {/* Left Panel */}
       <div
-        className="relative h-1/2 w-full md:h-full md:max-w-[70%] md:min-w-[30%]"
+        className="relative h-1/2 w-full md:h-full md:max-w-[75%] md:min-w-[25%]"
         style={isDesktop ? { width: `${leftWidth}%` } : {}}
       >
         {left}
@@ -61,10 +61,10 @@ const SplitLayout: React.FC<SplitLayoutProps> = ({ left, right }) => {
 
       {/* Divider */}
       <div
-        className="group hidden h-full w-2 cursor-col-resize items-center justify-center bg-transparent md:flex"
+        className="group relative z-10 hidden h-full w-4 -ml-2 -mr-2 cursor-col-resize items-center justify-center bg-transparent md:flex"
         onMouseDown={handleMouseDown}
       >
-        <div className="h-full w-px bg-white/[.05] transition-colors group-hover:bg-blue-500"></div>
+        <div className={`h-full bg-white/[.05] transition-all duration-300 group-hover:bg-indigo-500 group-hover:w-0.5 group-hover:shadow-[0_0_8px_rgba(99,102,241,0.6)] ${isDragging ? 'bg-indigo-500 w-0.5 shadow-[0_0_8px_rgba(99,102,241,0.6)]' : 'w-px'}`}></div>
       </div>
       <div className="h-2 w-full cursor-row-resize items-center justify-center bg-transparent md:hidden">
          <div className="h-px w-full bg-white/[.05]"></div>
