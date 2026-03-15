@@ -1,0 +1,3 @@
+## 2024-03-15 - Glassmorphic Form Accessibility
+**Learning:** In highly stylized, dark-mode glassmorphic design systems (like this app's `bg-[#1C1C1C]`, `border-white/10` patterns), native focus rings on internal input elements often clash visually or get clipped.
+**Action:** Use `focus-within:ring-1 focus-within:ring-white/20 focus-within:border-white/20` on the parent container (e.g., the `form` wrapper) to provide a cohesive, accessible focus state for the entire interactive area, and reserve specific `focus-visible:ring-2` styles for distinct icon-only buttons with appropriate offsets (`focus-visible:ring-offset-[#1C1C1C]`) to maintain the dark aesthetic while ensuring screen reader and keyboard navigation visibility.
