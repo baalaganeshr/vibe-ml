@@ -11,7 +11,7 @@ interface ChatMessageProps {
 }
 
 const BlinkingCursor: React.FC = () => (
-    <span className="inline-block w-0.5 h-5 bg-slate-400 animate-pulse ml-1 translate-y-0.5"></span>
+    <span className="inline-block w-0.5 h-5 bg-indigo-400 animate-pulse ml-1 translate-y-0.5"></span>
 );
 
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }) => {
@@ -20,12 +20,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
 
   const getBubbleClasses = () => {
     if (isUser) {
-        return 'bg-blue-600 text-white';
+        return 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md';
     }
     if (isError) {
-        return 'bg-red-900/20 border border-red-500/30 text-red-300';
+        return 'bg-rose-900/20 border border-rose-500/30 text-rose-300';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    return 'bg-zinc-800/50 text-slate-200 border border-white/5 pr-12 backdrop-blur-sm';
   };
   
   return (
