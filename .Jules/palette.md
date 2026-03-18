@@ -1,0 +1,3 @@
+## 2024-05-18 - Added Accessibility Enhancements to ChatInput
+**Learning:** Icon-only buttons in complex forms (like ChatInput) often lack native tooltips and clear focus states, which can make keyboard navigation and general usability difficult. Adding `focus-visible` and `focus-within` to wrapper elements significantly improves the visual feedback of interaction without changing the layout.
+**Action:** When creating or modifying forms with icon buttons, ensure `focus-within` is used on the form wrapper for a unified focus state, and `focus-visible` along with `title` attributes are applied to the individual buttons for keyboard accessibility and native tooltips.
