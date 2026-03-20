@@ -1,0 +1,3 @@
+## 2024-05-14 - Interactive Data Visualization Accessibility
+**Learning:** Interactive data visualization elements, such as grid cells in a Confusion Matrix, must be implemented as semantic `<button>` elements instead of clickable `<div>`s to ensure correct keyboard navigation and focus management.
+**Action:** Always use `<button type="button">` with `focus-visible:ring-2`, `ring-offset-black`, and descriptive `aria-label` attributes for any clickable visual data elements.
