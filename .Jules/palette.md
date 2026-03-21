@@ -1,0 +1,3 @@
+## 2024-05-20 - Accessible Interactive Data Visualizations
+**Learning:** Found that grid cells in complex data visualizations (like the Confusion Matrix) were implemented as clickable `div`s without proper semantic meaning, focus states, or ARIA labels. This breaks screen reader functionality and prevents keyboard navigation, effectively hiding data insights from users relying on assistive tech.
+**Action:** Always implement interactive visualization elements as semantic `<button>` tags with `type="button"`, descriptive `aria-label` attributes, and `focus-visible:ring-2` to ensure they are discoverable and usable by all users.
