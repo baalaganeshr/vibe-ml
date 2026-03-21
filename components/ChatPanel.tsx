@@ -63,15 +63,15 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
   }, [onChatScroll]);
 
   return (
-    <div className="flex h-full flex-col bg-transparent">
-      <div ref={scrollRef} className={`flex-1 overflow-y-auto p-4 sm:p-8 space-y-6 sm:space-y-8 ${showWelcome ? 'flex flex-col justify-center' : ''}`}>
+    <div className="flex h-full flex-col bg-transparent relative">
+      <div ref={scrollRef} className={`flex-1 overflow-y-auto p-4 sm:p-8 pb-32 sm:pb-32 space-y-6 sm:space-y-8 ${showWelcome ? 'flex flex-col justify-center' : ''}`}>
         {showWelcome && <WelcomeCard />}
         {messages.map((msg, index) => (
           <ChatMessage key={msg.id} message={msg} isStreaming={isStreaming && index === messages.length - 1} style={{ animationDelay: `${Math.min(index * 100, 500)}ms` }} />
         ))}
       </div>
       {!hasDataset && messages.length === 0 && <ExampleUseCases onSendMessage={onSendMessage} />}
-      <div className="border-t border-white/5 p-4 bg-black/10">
+      <div className="absolute bottom-4 left-4 right-4 sm:left-8 sm:right-8 z-20 pointer-events-none">
         <ChatInput onSendMessage={onSendMessage} onFileUpload={onFileUpload} isStreaming={isStreaming} hasDataset={hasDataset} />
       </div>
     </div>
