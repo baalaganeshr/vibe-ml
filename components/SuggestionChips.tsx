@@ -26,9 +26,12 @@ const ExampleUseCases: React.FC<ExampleUseCasesProps> = ({ onSendMessage }) => {
       <div className="flex flex-wrap gap-3">
         {suggestions.map((s) => (
           <button
+            type="button"
             key={s.title}
             onClick={() => onSendMessage(s.prompt)}
-            className="group bg-white/5 border border-transparent rounded-lg px-4 py-2 hover:bg-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer text-left text-slate-300 text-sm"
+            aria-label={`Try example: ${s.prompt}`}
+            title={s.prompt}
+            className="group bg-zinc-800/80 backdrop-blur-md border border-white/5 rounded-full px-5 py-2.5 hover:bg-white/10 hover:border-white/20 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer text-left text-slate-300 text-sm shadow-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none ring-offset-zinc-900"
           >
             {s.title}
           </button>
