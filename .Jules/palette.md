@@ -1,0 +1,3 @@
+## 2024-05-24 - Invisible UX requires explicit focus states
+**Learning:** When using the "Invisible UX" pattern for secondary actions (like copy buttons that appear on hover via `opacity-0 group-hover:opacity-100`), the actions become inaccessible to keyboard users unless explicit focus states are added.
+**Action:** Always include `focus-visible:opacity-100`, `focus-visible:ring-2`, and `focus-visible:outline-none` on invisible UX buttons to ensure they appear when focused via keyboard navigation.
