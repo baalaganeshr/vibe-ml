@@ -1,0 +1,3 @@
+## 2024-05-24 - Glassmorphic Form Accessibility
+**Learning:** Glassmorphic forms (e.g., `bg-[#1C1C1C]`) require specific focus states to ensure accessibility without breaking the aesthetic. When the user interacts with the input field, the container should be highlighted, but individual interactive children (like icon buttons) need their own focus rings for keyboard navigation.
+**Action:** Use `focus-within:ring-1 focus-within:ring-white/20 focus-within:border-white/20` on the wrapper element to highlight the container when the input is focused. Apply `focus-visible:ring-2 focus-visible:outline-none` directly to interactive children (like icon buttons) for accessible keyboard navigation, along with appropriate `aria-label` and `title` attributes.
