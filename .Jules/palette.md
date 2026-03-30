@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessible Focus States for Glassmorphic Forms
+**Learning:** For glassmorphic forms (e.g., `bg-[#1C1C1C]` with border), using `focus-within:ring-1 focus-within:ring-white/20 focus-within:border-white/20` on the wrapper element provides a clear, cohesive highlight when any internal element is focused. Individual interactive children should use `focus-visible:ring-2 focus-visible:outline-none` for direct keyboard navigation highlighting.
+**Action:** Apply this combination of `focus-within` on the container and `focus-visible` on the interactive children consistently across all glassmorphic form components in this design system to ensure accessible keyboard navigation without compromising the visual aesthetic.
