@@ -1,0 +1,3 @@
+## 2026-03-31 - Dynamic ARIA Labels in Data Grids
+**Learning:** When adding `aria-label` to interactive visually structured data elements (like Confusion Matrix grid cells), explicitly including the dynamic data value (e.g. `${confusionMatrix.tn}`) in the label is crucial. Otherwise, applying an `aria-label` overrides the inner text entirely, causing screen readers to lose the actual data context. Interactive data grid cells should also be implemented as semantic `<button>` elements with `focus-visible:ring-2` rather than clickable `<div>`s.
+**Action:** Always include data values inside the `aria-label` string for dynamic grid elements and use semantic `<button>` tags with proper focus outlines.
