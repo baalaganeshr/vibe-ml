@@ -11,7 +11,7 @@ interface ChatMessageProps {
 }
 
 const BlinkingCursor: React.FC = () => (
-    <span className="inline-block w-0.5 h-5 bg-slate-400 animate-pulse ml-1 translate-y-0.5"></span>
+    <span className="inline-block w-0.5 h-5 bg-indigo-400 animate-pulse ml-1 translate-y-0.5"></span>
 );
 
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }) => {
@@ -20,12 +20,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
 
   const getBubbleClasses = () => {
     if (isUser) {
-        return 'bg-blue-600 text-white';
+        return 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white';
     }
     if (isError) {
         return 'bg-red-900/20 border border-red-500/30 text-red-300';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    return 'bg-zinc-800/50 backdrop-blur-sm text-slate-200';
   };
   
   return (
@@ -40,7 +40,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
       )}
       <div className={`flex-1 max-w-md sm:max-w-lg lg:max-w-2xl ${isUser ? 'flex justify-end' : ''}`}>
         <div
-          className={`relative rounded-2xl px-5 py-3 text-base ${getBubbleClasses()}`}
+          className={`relative rounded-2xl px-5 py-3 pr-8 text-base ${getBubbleClasses()}`}
         >
           {isError && (
               <div className="absolute -left-2 -top-2 p-1 bg-[#141414] rounded-full">
