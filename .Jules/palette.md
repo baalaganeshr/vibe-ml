@@ -1,0 +1,3 @@
+## 2026-04-02 - Enhance Chat UI and Interaction
+**Learning:** Incorporating glassmorphism on UI elements like chips and input fields improves depth and hierarchy against a dark professional background. Secondary utilities such as copy buttons should follow an 'Invisible UX' pattern using group hover and focus states to reduce visual clutter while remaining accessible.
+**Action:** Updated user message bubbles with a gradient, added 'Invisible UX' copy buttons to AI messages, converted suggestion chips to glassmorphic pills with hover lift, and refined chat input focus states with floating container design.
