@@ -15,10 +15,12 @@ interface ChatPanelProps {
 }
 
 const WelcomeCard: React.FC = () => (
-    <div className="text-center p-8 animate-fade-in">
-        <MLBuddyIcon className="w-12 h-12 text-white/80 mx-auto mb-6"/>
-        <h1 className="text-white text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Welcome to ML Buddy</h1>
-        <p className="text-slate-400 max-w-xs sm:max-w-sm mx-auto">Describe your goal or upload a CSV to begin building your model.</p>
+    <div className="text-center p-8 animate-fade-in mt-10">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500/20 to-violet-500/20 border border-white/10 mb-6 shadow-[0_0_30px_-5px_rgba(99,102,241,0.15)]">
+            <MLBuddyIcon className="w-8 h-8 text-indigo-300"/>
+        </div>
+        <h1 className="text-slate-100 text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Welcome to ML Buddy</h1>
+        <p className="text-slate-400 max-w-xs sm:max-w-sm mx-auto leading-relaxed text-sm">Describe your goal or upload a CSV to begin building your model.</p>
     </div>
 );
 
