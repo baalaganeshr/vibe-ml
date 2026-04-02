@@ -1,8 +1,10 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sender, type Message } from '../types';
 import MLBuddyAvatar from './MLBuddyAvatar';
 import AlertTriangleIcon from './icons/AlertTriangleIcon';
+import CopyIcon from './icons/CopyIcon';
+import CheckIcon from './icons/CheckIcon';
 
 interface ChatMessageProps {
   message: Message;
@@ -15,22 +17,34 @@ const BlinkingCursor: React.FC = () => (
 );
 
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }) => {
+  const [copied, setCopied] = useState(false);
   const isUser = message.sender === Sender.User;
   const isError = message.isError ?? false;
 
+  useEffect(() => {
+    if (copied) {
+      const timeout = setTimeout(() => setCopied(false), 2000);
+      return () => clearTimeout(timeout);
+    }
+  }, [copied]);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(message.text).then(() => setCopied(true));
+  };
+
   const getBubbleClasses = () => {
     if (isUser) {
-        return 'bg-blue-600 text-white';
+        return 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white';
     }
     if (isError) {
         return 'bg-red-900/20 border border-red-500/30 text-red-300';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    return 'bg-zinc-800/50 backdrop-blur-sm border border-white/5 text-slate-200';
   };
   
   return (
     <div 
-        className={`flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in`}
+        className={`flex items-start gap-4 group ${isUser ? 'justify-end' : ''} animate-fade-in`}
         style={style}
     >
       {!isUser && (
@@ -38,9 +52,9 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
             <MLBuddyAvatar />
         </div>
       )}
-      <div className={`flex-1 max-w-md sm:max-w-lg lg:max-w-2xl ${isUser ? 'flex justify-end' : ''}`}>
+      <div className={`flex-1 max-w-md sm:max-w-lg lg:max-w-2xl relative ${isUser ? 'flex justify-end' : ''}`}>
         <div
-          className={`relative rounded-2xl px-5 py-3 text-base ${getBubbleClasses()}`}
+          className={`relative rounded-2xl px-5 py-3 text-base ${getBubbleClasses()} ${!isUser && !isError ? 'pr-12' : ''}`}
         >
           {isError && (
               <div className="absolute -left-2 -top-2 p-1 bg-[#141414] rounded-full">
@@ -52,6 +66,16 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
             {isStreaming && !isError && <BlinkingCursor />}
           </p>
         </div>
+        {!isUser && !isError && (
+          <button
+            onClick={handleCopy}
+            className="absolute top-2 right-2 p-1.5 rounded-md text-slate-400 hover:bg-white/10 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:outline-none transition-all"
+            aria-label={copied ? "Copied" : "Copy to clipboard"}
+            title="Copy"
+          >
+            {copied ? <CheckIcon className="w-4 h-4 text-emerald-400" /> : <CopyIcon className="w-4 h-4" />}
+          </button>
+        )}
       </div>
     </div>
   );
