@@ -24,7 +24,7 @@ const ConfusionMatrixDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, tit
       aria-labelledby="modal-title"
     >
       <div
-        className="bg-[#111111] border border-white/10 rounded-xl w-full max-w-3xl max-h-[80vh] flex flex-col m-4"
+        className="bg-zinc-900/95 backdrop-blur-xl border border-white/10 rounded-xl w-full max-w-3xl max-h-[80vh] flex flex-col m-4"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
