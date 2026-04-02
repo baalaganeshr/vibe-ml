@@ -20,12 +20,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
 
   const getBubbleClasses = () => {
     if (isUser) {
-        return 'bg-blue-600 text-white';
+        return 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md';
     }
     if (isError) {
         return 'bg-red-900/20 border border-red-500/30 text-red-300';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    return 'bg-zinc-800/50 backdrop-blur-md border border-white/5 text-slate-200 pr-12 shadow-sm';
   };
   
   return (
