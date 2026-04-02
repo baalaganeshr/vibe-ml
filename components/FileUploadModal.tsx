@@ -135,7 +135,7 @@ const FileUploadModal: React.FC<ModalProps> = ({ isOpen, onClose, file, onUpload
             return { text: 'Upload Failed', textColor: 'text-red-400', barColor: 'bg-red-500' };
         case 'uploading':
         default:
-            return { text: 'Uploading...', textColor: 'text-slate-300', barColor: 'bg-blue-500' };
+            return { text: 'Uploading...', textColor: 'text-slate-300', barColor: 'bg-indigo-500' };
     }
   };
 
@@ -196,7 +196,7 @@ const FileUploadModal: React.FC<ModalProps> = ({ isOpen, onClose, file, onUpload
                 </button>
                 <button
                     onClick={handleUpload}
-                    className="px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-500 transition-colors"
+                    className="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-md hover:bg-indigo-500 transition-colors"
                 >
                     Retry
                 </button>
