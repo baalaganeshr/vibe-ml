@@ -40,7 +40,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
       )}
       <div className={`flex-1 max-w-md sm:max-w-lg lg:max-w-2xl ${isUser ? 'flex justify-end' : ''}`}>
         <div
-          className={`relative rounded-2xl px-5 py-3 text-base ${getBubbleClasses()}`}
+          className={`relative rounded-2xl px-5 py-3 pr-12 text-base ${getBubbleClasses()}`}
         >
           {isError && (
               <div className="absolute -left-2 -top-2 p-1 bg-[#141414] rounded-full">

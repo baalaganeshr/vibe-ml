@@ -145,7 +145,7 @@ export const generateTrainingResults = async (dataset: Dataset, targetVariable: 
             },
         });
         
-        const jsonString = response.text;
+        const jsonString = response.text || '';
         
         let parsedResult: any;
         try {
@@ -191,7 +191,7 @@ const formatHistory = (history: Message[]): Content[] => {
             role: role,
             parts: [{ text: msg.text }],
         };
-    }).filter(content => 'text' in content.parts[0] && content.parts[0].text.trim() !== ''); // Filter out empty messages
+    }).filter(content => content.parts && content.parts.length > 0 && typeof content.parts[0] === 'object' && 'text' in content.parts[0] && typeof (content.parts[0] as any).text === 'string' && (content.parts[0] as any).text.trim() !== ''); // Filter out empty messages
 };
 
 
@@ -221,11 +221,11 @@ export const getChatStream = async function* (
     
     for await (const chunk of stream) {
         if (chunk.text) {
-            yield { text: chunk.text };
+            yield { text: chunk.text || '' };
         }
         if (chunk.functionCalls) {
             for (const fc of chunk.functionCalls) {
-                yield { functionCall: { name: fc.name, args: fc.args } };
+                yield { functionCall: { name: fc.name || '', args: fc.args } };
             }
         }
     }
