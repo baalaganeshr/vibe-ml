@@ -112,7 +112,7 @@ const FeatureDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, feature }) 
                         fontSize: '12px',
                         padding: '5px'
                     }}
-                    formatter={(value: number, name: string) => [value.toFixed(2), name === 'churn' ? 'Churned' : 'Not Churned']}
+                    formatter={(value: any, name: any) => [Number(value).toFixed(2), name === 'churn' ? 'Churned' : 'Not Churned']}
                   />
                   <Legend wrapperStyle={{ color: tickColor }} formatter={(value) => value === 'churn' ? 'Churned' : 'Not Churned'} />
                   <Area type="monotone" dataKey="churn" stroke={accentColor} fill={accentColor} fillOpacity={0.2} name="Churned"/>
