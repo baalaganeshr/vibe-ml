@@ -20,12 +20,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
 
   const getBubbleClasses = () => {
     if (isUser) {
-        return 'bg-blue-600 text-white';
+        return 'bg-indigo-600 text-white';
     }
     if (isError) {
         return 'bg-red-900/20 border border-red-500/30 text-red-300';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    return 'bg-zinc-800/80 text-slate-200 border border-white/5 pr-12';
   };
   
   return (
@@ -34,13 +34,13 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
         style={style}
     >
       {!isUser && (
-        <div className="flex-shrink-0">
+        <div className="flex-shrink-0 mt-1">
             <MLBuddyAvatar />
         </div>
       )}
       <div className={`flex-1 max-w-md sm:max-w-lg lg:max-w-2xl ${isUser ? 'flex justify-end' : ''}`}>
         <div
-          className={`relative rounded-2xl px-5 py-3 text-base ${getBubbleClasses()}`}
+          className={`relative rounded-2xl px-5 py-3.5 text-[15px] shadow-sm leading-relaxed ${getBubbleClasses()}`}
         >
           {isError && (
               <div className="absolute -left-2 -top-2 p-1 bg-[#141414] rounded-full">
