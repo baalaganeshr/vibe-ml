@@ -1,0 +1,3 @@
+## 2025-03-09 - Chat Input Focus States and Tooltips
+**Learning:** Added `focus-within:ring-1` wrapper to highlight the input form container. Added tooltips (`title`) and keyboard accessibility `focus-visible:ring-2` to attach file and send buttons to better inform users of disabled states.
+**Action:** Always add interactive focus states (like `focus-visible:ring-2`) and helpful tooltips to icon-only buttons to convey their action and state to users, especially when they are disabled.
