@@ -1,0 +1,4 @@
+
+## 2024-05-24 - Confusion Matrix Semantic Button Structure and ARIA Label Context
+**Learning:** Data visualization grid cells that are interactive (like Confusion Matrix cells that open sample modals) must be implemented as semantic `<button>` elements, not clickable `<div>`s, for keyboard accessibility. When replacing the parent element, child elements must also be updated to inline tags like `<span>` with `className="block ..."` to preserve layout without violating HTML5 semantics (no block elements inside inline-block button containers). Furthermore, dynamic descriptive `aria-label`s embedding key values (e.g., `aria-label={"View ${count} True Positives"}`) are required, otherwise screen-reader context is lost when traversing the grid.
+**Action:** Use semantic `<button>`s with child `<span>`s and dynamic template literal `aria-label`s for all interactive data grid visualizations.
