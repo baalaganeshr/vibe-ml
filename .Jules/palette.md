@@ -1,0 +1,3 @@
+## 2024-05-24 - Dynamic Tooltips on Disabled Buttons
+**Learning:** For interactive icon-only buttons, applying a static `aria-label` is not always enough if the button state changes (e.g., to a disabled state). Adding a dynamic `title` attribute explicitly helps explain *why* the button is disabled to sighted users relying on mouse hover, while `aria-label` provides the base meaning to screen readers.
+**Action:** Always consider the state of icon buttons. If an icon button can be disabled, make sure its `title` updates dynamically to explain the restriction (e.g., "Cannot attach file while generating").
