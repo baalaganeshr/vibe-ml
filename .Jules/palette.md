@@ -1,0 +1,3 @@
+## 2024-05-18 - Prevent Context Loss in Dynamic Data Visualization ARIA Labels
+**Learning:** When adding `aria-label`s to dynamic data visualization components (like Confusion Matrix cells or custom chart elements), ARIA specifications dictate that the label completely overrides the element's inner text for screen readers. Simply labeling a cell "True Negatives" causes the user to lose the actual dynamic numeric value (e.g., "42") that was visually present inside the element.
+**Action:** Always interpolate the dynamic data value directly into the `aria-label` (e.g., ``aria-label={`View ${confusionMatrix.tn} True Negatives`}``) to ensure screen reader users receive complete context and parity with visually sighted users.
