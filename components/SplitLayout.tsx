@@ -61,13 +61,13 @@ const SplitLayout: React.FC<SplitLayoutProps> = ({ left, right }) => {
 
       {/* Divider */}
       <div
-        className="group hidden h-full w-2 cursor-col-resize items-center justify-center bg-transparent md:flex"
+        className={`group hidden h-full w-4 -ml-2 -mr-2 z-10 cursor-col-resize items-center justify-center bg-transparent md:flex ${isDragging ? 'cursor-col-resize' : ''}`}
         onMouseDown={handleMouseDown}
       >
-        <div className="h-full w-px bg-white/[.05] transition-colors group-hover:bg-blue-500"></div>
+        <div className={`h-full bg-white/[.05] transition-all duration-200 group-hover:bg-indigo-500/80 group-hover:w-0.5 group-hover:shadow-[0_0_8px_rgba(99,102,241,0.5)] ${isDragging ? 'bg-indigo-500 w-0.5 shadow-[0_0_8px_rgba(99,102,241,0.5)]' : 'w-px'}`}></div>
       </div>
-      <div className="h-2 w-full cursor-row-resize items-center justify-center bg-transparent md:hidden">
-         <div className="h-px w-full bg-white/[.05]"></div>
+      <div className="h-4 w-full -mt-2 -mb-2 z-10 cursor-row-resize items-center justify-center bg-transparent md:hidden group" onMouseDown={handleMouseDown}>
+         <div className="h-px w-full bg-white/[.05] transition-all duration-200 group-hover:bg-indigo-500/80 group-hover:h-0.5 group-hover:shadow-[0_0_8px_rgba(99,102,241,0.5)]"></div>
       </div>
 
 
