@@ -1,0 +1,3 @@
+## 2024-05-14 - Suggestion Chips Accessibility
+**Learning:** Suggestion chips that act as buttons need complete accessibility context. An `aria-label` is needed for screen readers to understand the action ("Use example: [title]"), and a `title` attribute is helpful to show the full prompt text as a tooltip since the chip only shows a short title.
+**Action:** When implementing suggestion chips or quick replies, always pair the brief visual label with a descriptive `aria-label` and use `title` to reveal the full payload/action. Added pill-shaped glassmorphic styling and `focus-visible` rings for visual and keyboard feedback.
