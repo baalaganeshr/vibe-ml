@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sender, type Message } from '../types';
 import MLBuddyAvatar from './MLBuddyAvatar';
 import AlertTriangleIcon from './icons/AlertTriangleIcon';
@@ -17,15 +17,28 @@ const BlinkingCursor: React.FC = () => (
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }) => {
   const isUser = message.sender === Sender.User;
   const isError = message.isError ?? false;
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (copied) {
+      const timeout = setTimeout(() => setCopied(false), 2000);
+      return () => clearTimeout(timeout);
+    }
+  }, [copied]);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(message.text);
+    setCopied(true);
+  };
 
   const getBubbleClasses = () => {
     if (isUser) {
-        return 'bg-blue-600 text-white';
+        return 'bg-indigo-600 text-white';
     }
     if (isError) {
         return 'bg-red-900/20 border border-red-500/30 text-red-300';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    return 'bg-zinc-800/80 text-slate-200 border border-white/5 pr-12 group';
   };
   
   return (
@@ -51,6 +64,20 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
             {message.text}
             {isStreaming && !isError && <BlinkingCursor />}
           </p>
+          {!isUser && !isStreaming && !isError && (
+            <button
+              onClick={handleCopy}
+              className="absolute top-2 right-2 p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:outline-none transition-all duration-200"
+              aria-label={copied ? "Copied" : "Copy to clipboard"}
+              title="Copy message"
+            >
+              {copied ? (
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-400"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+              )}
+            </button>
+          )}
         </div>
       </div>
     </div>

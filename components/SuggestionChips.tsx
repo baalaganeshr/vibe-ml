@@ -28,7 +28,9 @@ const ExampleUseCases: React.FC<ExampleUseCasesProps> = ({ onSendMessage }) => {
           <button
             key={s.title}
             onClick={() => onSendMessage(s.prompt)}
-            className="group bg-white/5 border border-transparent rounded-lg px-4 py-2 hover:bg-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer text-left text-slate-300 text-sm"
+            className="group bg-zinc-800/80 backdrop-blur-md border border-transparent rounded-full px-4 py-2 hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none transition-all duration-200 cursor-pointer text-left text-slate-300 text-sm"
+            aria-label={`Use example: ${s.prompt}`}
+            title={s.prompt}
           >
             {s.title}
           </button>
