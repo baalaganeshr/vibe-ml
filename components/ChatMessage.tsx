@@ -20,17 +20,21 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
 
   const getBubbleClasses = () => {
     if (isUser) {
-        return 'bg-blue-600 text-white';
+        return 'bg-indigo-600 text-white';
     }
     if (isError) {
         return 'bg-red-900/20 border border-red-500/30 text-red-300';
     }
-    return 'bg-[#1C1C1C] text-slate-200';
+    return 'bg-zinc-800/80 text-slate-200 border border-white/5 pr-12';
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(message.text);
   };
   
   return (
     <div 
-        className={`flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in`}
+        className={`flex items-start gap-4 ${isUser ? 'justify-end' : ''} animate-fade-in group`}
         style={style}
     >
       {!isUser && (
@@ -51,6 +55,17 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
             {message.text}
             {isStreaming && !isError && <BlinkingCursor />}
           </p>
+          {!isUser && !isError && (
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:outline-none p-1.5 rounded-lg bg-zinc-700/50 hover:bg-zinc-600/50 text-slate-400 hover:text-slate-200 transition-all shadow-sm"
+              aria-label="Copy message"
+              title="Copy message"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+          )}
         </div>
       </div>
     </div>
