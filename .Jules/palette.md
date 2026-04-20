@@ -1,0 +1,5 @@
+## 2024-05-24 - Semantic Buttons in Data Visualizations
+
+**Learning:** When turning data visualization elements (like Confusion Matrix cells) into interactive components, using `<div>` with `onClick` completely hides the element from keyboard and screen reader users. Furthermore, using block-level elements (`<div>`) inside semantic `<button>` tags violates HTML5 standards. Finally, when applying `aria-label`s to elements containing dynamic data, the label completely overrides the inner content for screen readers, so the dynamic value must be included in the `aria-label` itself to prevent context loss.
+
+**Action:** Always use `<button type="button">` for interactive visualization elements, ensuring they include `focus-visible:ring-2` for keyboard support. Inside buttons, replace `<div>` with `span className="block"` to maintain styling while preserving valid HTML structure. Ensure `aria-label`s use template literals to include any dynamic counts or values present in the visual design (e.g., `aria-label={"View ${count} True Negatives"}`).
