@@ -1,3 +1,6 @@
 ## 2026-04-24 - UI Improvements for Chat
 **Learning:** The ChatPanel's layout caused occlusion with floating elements, and the basic styling needed more professional micro-UX details.
 **Action:** Implemented a floating `ChatInput` capsule with pointer-events-none gradient protection, added 'Invisible UX' for copy buttons in `ChatMessage`, improved accessibility with `aria-label` and dynamic `title`s on disabled buttons, and updated `SuggestionChips` to use pill-shaped glassmorphic styling.
+## 2026-04-24 - Interactive Visualizations Accessibility
+**Learning:** Interactive data visualization cells (like the Confusion Matrix grid) implemented as `div`s with `onClick` handlers fail keyboard navigation and screen readers. When converting these to semantic `<button>`s, child structures must use `<span>`s with `block` or `flex` classes instead of nested `<div>`s to maintain valid HTML5 parsing. Screen readers also need dynamic `aria-label`s built from the underlying data (e.g., `aria-label={"View ${val} True Negatives"}`) to preserve the context lost by replacing standard table cells.
+**Action:** Always use semantic `<button type="button">` with `focus-visible` rings for interactive dashboard elements. Wrap child content in `<span className="block">` instead of `<div>`, and inject the exact data values into `aria-label`s.
