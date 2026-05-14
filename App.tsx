@@ -180,6 +180,16 @@ const App: React.FC = () => {
     setMessages(prev => [...prev, aiMessage]);
   }, []);
 
+  const handleFileUploadClick = useCallback(() => {
+    // Triggers the file input click globally since the input lives inside ChatInput.
+    // While querySelector is generally avoided, this is a clean way to trigger the unified
+    // file selection flow without propagating complex ref chains up and down the component tree.
+    const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
+    if (fileInput) {
+      fileInput.click();
+    }
+  }, []);
+
   return (
     <div className="h-screen w-screen flex flex-col bg-transparent text-slate-200 overflow-hidden">
       <Header isScrolled={isScrolled} />
@@ -202,6 +212,7 @@ const App: React.FC = () => {
               results={trainingResults}
               onTrainingComplete={handleTrainingComplete}
               targetVariable={targetVariable}
+              onFileUploadClick={handleFileUploadClick}
             />
           }
         />
