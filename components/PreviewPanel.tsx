@@ -20,17 +20,24 @@ const PreviewPanel: React.FC<PreviewPanelProps> = ({
   onTrainingComplete,
   targetVariable,
 }) => {
+  const handleFileUploadClick = () => {
+    const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
+    if (fileInput) {
+        fileInput.click();
+    }
+  };
+
   const renderContent = () => {
     switch (state) {
       case PanelState.Preview:
-        return dataset ? <DatasetPreview dataset={dataset} /> : <FileUploadPrompt />;
+        return dataset ? <DatasetPreview dataset={dataset} /> : <FileUploadPrompt onFileUploadClick={handleFileUploadClick} />;
       case PanelState.Training:
         return <TrainingProgress onComplete={onTrainingComplete} dataset={dataset} targetVariable={targetVariable} />;
       case PanelState.Results:
         return results ? <ResultsPanel results={results} /> : <p>No results yet.</p>;
       case PanelState.Upload:
       default:
-        return <FileUploadPrompt />;
+        return <FileUploadPrompt onFileUploadClick={handleFileUploadClick} />;
     }
   };
 
