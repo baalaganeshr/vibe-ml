@@ -202,6 +202,7 @@ const App: React.FC = () => {
               results={trainingResults}
               onTrainingComplete={handleTrainingComplete}
               targetVariable={targetVariable}
+              onFileUploadClick={() => document.querySelector<HTMLInputElement>('input[type="file"]')?.click()}
             />
           }
         />
