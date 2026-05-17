@@ -124,6 +124,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
       </form>
       <input
         type="file"
+        id="dataset-upload-input"
         ref={fileInputRef}
         onChange={handleFileChange}
         className="hidden"
