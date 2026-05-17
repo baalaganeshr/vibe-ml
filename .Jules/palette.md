@@ -1,3 +1,4 @@
 ## 2026-04-24 - UI Improvements for Chat
 **Learning:** The ChatPanel's layout caused occlusion with floating elements, and the basic styling needed more professional micro-UX details.
 **Action:** Implemented a floating `ChatInput` capsule with pointer-events-none gradient protection, added 'Invisible UX' for copy buttons in `ChatMessage`, improved accessibility with `aria-label` and dynamic `title`s on disabled buttons, and updated `SuggestionChips` to use pill-shaped glassmorphic styling.
+## 2026-04-24 - Accessibility improvements for FileUploadPrompt and ResultsPanel\n**Learning:** The FileUploadPrompt needed better keyboard accessibility without altering layout, and the ResultsPanel Confusion Matrix had inaccessible div buttons.\n**Action:** Replaced div with button in ResultsPanel, converted internal block-level div tags to span with block class, added focus ring styles to both components, and used an absolute zero-opacity button for FileUploadPrompt.
