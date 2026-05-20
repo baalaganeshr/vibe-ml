@@ -8,9 +8,23 @@ const UploadCloudIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 );
 
 const FileUploadPrompt: React.FC = () => {
+  const handleClick = () => {
+    document.getElementById('file-upload-input')?.click();
+  };
+
   return (
     <div className="flex flex-col items-center justify-center h-full w-full p-4 text-center animate-fade-in">
-        <div className="border-2 border-dashed border-slate-700 hover:border-blue-500/50 transition-colors duration-300 rounded-2xl p-8 sm:p-12 w-full max-w-lg">
+        <div
+          className="relative border-2 border-dashed border-slate-700 hover:border-blue-500/50 transition-colors duration-300 rounded-2xl p-8 sm:p-12 w-full max-w-lg cursor-pointer focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500"
+          onClick={handleClick}
+        >
+            <button
+              className="absolute w-1 h-1 opacity-0 overflow-hidden"
+              aria-label="Click to upload a CSV file"
+              type="button"
+            >
+              Upload dataset
+            </button>
             <div className="w-16 h-16 mb-6 flex items-center justify-center mx-auto text-slate-500">
                 <UploadCloudIcon />
             </div>
