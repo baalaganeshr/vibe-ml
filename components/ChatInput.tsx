@@ -123,6 +123,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
         </button>
       </form>
       <input
+        id="global-file-input"
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}
