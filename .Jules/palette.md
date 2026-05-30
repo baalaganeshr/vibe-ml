@@ -1,3 +1,6 @@
 ## 2026-04-24 - UI Improvements for Chat
 **Learning:** The ChatPanel's layout caused occlusion with floating elements, and the basic styling needed more professional micro-UX details.
 **Action:** Implemented a floating `ChatInput` capsule with pointer-events-none gradient protection, added 'Invisible UX' for copy buttons in `ChatMessage`, improved accessibility with `aria-label` and dynamic `title`s on disabled buttons, and updated `SuggestionChips` to use pill-shaped glassmorphic styling.
+## 2024-05-30 - Accessible Interactive Data Visualizations
+**Learning:** In dark-mode interfaces, interactive grid cells (like Confusion Matrix items) implemented as `<div>` tags fail keyboard navigation and screen readers. When converting these to semantic `<button>` elements, standard `focus-visible:ring-2` is often invisible against dark backgrounds without `ring-offset-black`. Additionally, block-level elements like `<div>` inside buttons violate HTML structure and must be converted to `span` with `block` styling.
+**Action:** Always use semantic `<button type="button">` for interactive visualization cells, ensure inner elements are valid inline elements styled as blocks, and apply `focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-offset-2 focus-visible:ring-offset-black` for visible keyboard focus states on dark backgrounds.
