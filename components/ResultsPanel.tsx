@@ -52,13 +52,14 @@ const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }>
 
 const TabButton: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({ active, onClick, children }) => (
     <button
+        type="button"
         onClick={onClick}
-        className={`px-4 py-2 text-sm font-medium transition-colors relative ${
+        className={`px-4 py-2 text-sm font-medium transition-colors relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded ${
             active ? 'text-white' : 'text-slate-400 hover:text-white'
         }`}
     >
         {children}
-        {active && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500 rounded-full"></div>}
+        {active && <span className="absolute bottom-0 left-0 w-full h-0.5 bg-indigo-500 rounded-t-full" />}
     </button>
 );
 
@@ -143,9 +144,9 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
             <div className="bg-white/5 p-6 rounded-xl">
                  <h3 className="text-lg font-bold text-white mb-4">Downloads</h3>
                     <div className="space-y-3">
-                        <button onClick={handleDownloadModel} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Model (.pkl)</button>
-                        <button onClick={handleDownloadPredictions} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Predictions (.csv)</button>
-                        <button onClick={handleDownloadReport} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Report (.json)</button>
+                        <button type="button" onClick={handleDownloadModel} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors text-sm"><DownloadIcon /> Model (.pkl)</button>
+                        <button type="button" onClick={handleDownloadPredictions} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors text-sm"><DownloadIcon /> Predictions (.csv)</button>
+                        <button type="button" onClick={handleDownloadReport} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors text-sm"><DownloadIcon /> Report (.json)</button>
                     </div>
             </div>
         </div>
