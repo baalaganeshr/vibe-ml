@@ -1,3 +1,3 @@
-## 2026-04-24 - UI Improvements for Chat
-**Learning:** The ChatPanel's layout caused occlusion with floating elements, and the basic styling needed more professional micro-UX details.
-**Action:** Implemented a floating `ChatInput` capsule with pointer-events-none gradient protection, added 'Invisible UX' for copy buttons in `ChatMessage`, improved accessibility with `aria-label` and dynamic `title`s on disabled buttons, and updated `SuggestionChips` to use pill-shaped glassmorphic styling.
+## 2024-06-21 - Accessible File Upload Prompts
+**Learning:** File dropzones are often inaccessible by keyboard when built purely with styled `<div>` elements.
+**Action:** Always implement drag-and-drop zones with a visually hidden, absolute-positioned semantic `<button>` overlay to ensure keyboard focusability. Use `focus-within` on the parent container to display the focus state visually on the broader dropzone area rather than the hidden button itself.
