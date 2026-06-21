@@ -10,12 +10,20 @@ const UploadCloudIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 const FileUploadPrompt: React.FC = () => {
   return (
     <div className="flex flex-col items-center justify-center h-full w-full p-4 text-center animate-fade-in">
-        <div className="border-2 border-dashed border-slate-700 hover:border-blue-500/50 transition-colors duration-300 rounded-2xl p-8 sm:p-12 w-full max-w-lg">
-            <div className="w-16 h-16 mb-6 flex items-center justify-center mx-auto text-slate-500">
+        <div className="relative group border-2 border-dashed border-slate-700 hover:border-blue-500/50 focus-within:border-blue-500/50 focus-within:ring-2 focus-within:ring-blue-500/50 transition-colors duration-300 rounded-2xl p-8 sm:p-12 w-full max-w-lg">
+            <button
+                type="button"
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 focus:outline-none"
+                aria-label="Upload your dataset. Drag and drop or click to select a CSV file."
+                onClick={() => document.getElementById('global-file-upload-input')?.click()}
+            >
+                <span className="sr-only">Upload your dataset</span>
+            </button>
+            <div className="w-16 h-16 mb-6 flex items-center justify-center mx-auto text-slate-500 group-hover:text-blue-500/50 transition-colors duration-300 pointer-events-none">
                 <UploadCloudIcon />
             </div>
-            <h2 className="text-white text-xl sm:text-2xl font-semibold mb-2">Upload your dataset</h2>
-            <p className="text-slate-500 text-sm sm:text-base text-center max-w-md mx-auto">
+            <h2 className="text-white text-xl sm:text-2xl font-semibold mb-2 pointer-events-none">Upload your dataset</h2>
+            <p className="text-slate-500 text-sm sm:text-base text-center max-w-md mx-auto pointer-events-none">
                 Drag and drop or click to select a CSV file to get started.
             </p>
         </div>
