@@ -126,6 +126,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}
+        id="global-file-upload-input"
         className="hidden"
         accept=".csv"
       />
