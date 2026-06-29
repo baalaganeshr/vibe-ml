@@ -27,6 +27,7 @@ const ExampleUseCases: React.FC<ExampleUseCasesProps> = ({ onSendMessage }) => {
         {suggestions.map((s) => (
           <button
             key={s.title}
+            type="button"
             onClick={() => onSendMessage(s.prompt)}
             className="group bg-zinc-800/80 backdrop-blur-md border border-white/5 rounded-full px-4 py-2 hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none transition-all duration-200 cursor-pointer text-left text-slate-300 text-sm"
             aria-label={`Use example: ${s.title}`}
