@@ -80,6 +80,7 @@ const FeatureDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, feature }) 
             Feature: <span className="text-blue-400">{featureTitle}</span>
           </h3>
           <button
+            type="button"
             onClick={onClose}
             className="p-1 rounded-full text-slate-400 hover:bg-white/10"
             aria-label="Close"

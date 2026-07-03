@@ -57,7 +57,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming, style }
           </p>
           {!isUser && !isStreaming && !isError && (
             <button
-              type="button"
+            type="button"
               onClick={handleCopy}
               className="absolute top-2 right-2 p-1.5 text-slate-400 hover:text-slate-200 rounded-md opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:outline-none transition-opacity"
               aria-label="Copy to clipboard"
