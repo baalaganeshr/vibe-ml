@@ -52,8 +52,9 @@ const MetricDisplay: React.FC<{ label: string; value: string; tooltip: string }>
 
 const TabButton: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({ active, onClick, children }) => (
     <button
+            type="button"
         onClick={onClick}
-        className={`px-4 py-2 text-sm font-medium transition-colors relative ${
+        className={`px-4 py-2 text-sm font-medium transition-colors relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded ${
             active ? 'text-white' : 'text-slate-400 hover:text-white'
         }`}
     >
@@ -143,9 +144,9 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
             <div className="bg-white/5 p-6 rounded-xl">
                  <h3 className="text-lg font-bold text-white mb-4">Downloads</h3>
                     <div className="space-y-3">
-                        <button onClick={handleDownloadModel} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Model (.pkl)</button>
-                        <button onClick={handleDownloadPredictions} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Predictions (.csv)</button>
-                        <button onClick={handleDownloadReport} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"><DownloadIcon /> Report (.json)</button>
+                        <button type="button" onClick={handleDownloadModel} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><DownloadIcon /> Model (.pkl)</button>
+                        <button type="button" onClick={handleDownloadPredictions} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><DownloadIcon /> Predictions (.csv)</button>
+                        <button type="button" onClick={handleDownloadReport} className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><DownloadIcon /> Report (.json)</button>
                     </div>
             </div>
         </div>
@@ -164,12 +165,12 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({ results }) => {
                     <div className="text-slate-400 font-semibold text-center p-2 text-xs sm:text-sm">Predicted: Yes</div>
                     
                     <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: No</div>
-                    <div onClick={() => alert('Viewing True Negatives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Negative</div></div>
-                    <div onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Positive</div></div>
+                    <button type="button" onClick={() => alert('Viewing True Negatives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ring-offset-black ring-offset-2"><span className="block text-lg sm:text-xl font-bold text-white">{confusionMatrix.tn}</span><span className="block text-[10px] leading-tight sm:text-xs text-green-300">True Negative</span></button>
+                    <button type="button" onClick={() => handleConfusionClick('False Positives', mockFalsePositives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ring-offset-black ring-offset-2"><span className="block text-lg sm:text-xl font-bold text-white">{confusionMatrix.fp}</span><span className="block text-[10px] leading-tight sm:text-xs text-red-300">False Positive</span></button>
                     
                     <div className="text-slate-400 font-semibold p-2 pr-4 text-right">Actual: Yes</div>
-                    <div onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</div><div className="text-[10px] leading-tight sm:text-xs text-red-300">False Negative</div></div>
-                    <div onClick={() => alert('Viewing True Positives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center"><div className="text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</div><div className="text-[10px] leading-tight sm:text-xs text-green-300">True Positive</div></div>
+                    <button type="button" onClick={() => handleConfusionClick('False Negatives', mockFalseNegatives)} className="bg-red-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-red-500/20 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ring-offset-black ring-offset-2"><span className="block text-lg sm:text-xl font-bold text-white">{confusionMatrix.fn}</span><span className="block text-[10px] leading-tight sm:text-xs text-red-300">False Negative</span></button>
+                    <button type="button" onClick={() => alert('Viewing True Positives')} className="bg-green-500/10 p-2 sm:p-4 rounded-md cursor-pointer transition-colors hover:bg-green-500/20 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ring-offset-black ring-offset-2"><span className="block text-lg sm:text-xl font-bold text-white">{confusionMatrix.tp}</span><span className="block text-[10px] leading-tight sm:text-xs text-green-300">True Positive</span></button>
                 </div>
             </div>
         </GuardedComponent>

@@ -31,6 +31,7 @@ const ConfusionMatrixDetailModal: React.FC<ModalProps> = ({ isOpen, onClose, tit
         <div className="flex justify-between items-center p-4 border-b border-white/10">
           <h3 id="modal-title" className="text-lg font-semibold text-white">{title} ({data.length} samples)</h3>
           <button
+            type="button"
             onClick={onClose}
             className="p-1 rounded-full text-slate-400 hover:bg-white/10"
             aria-label="Close"

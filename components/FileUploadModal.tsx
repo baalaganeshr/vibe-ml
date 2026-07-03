@@ -115,6 +115,7 @@ const FileUploadModal: React.FC<ModalProps> = ({ isOpen, onClose, file, onUpload
           </div>
           <div className="bg-black/20 px-6 py-3 flex justify-end gap-3 border-t border-white/10">
             <button
+            type="button"
                 onClick={onClose}
                 className="px-4 py-2 text-sm font-semibold text-slate-200 bg-white/10 rounded-md hover:bg-white/20 transition-colors"
             >
@@ -189,12 +190,14 @@ const FileUploadModal: React.FC<ModalProps> = ({ isOpen, onClose, file, onUpload
           {status === 'failed' ? (
             <>
                 <button
+            type="button"
                     onClick={onClose}
                     className="px-4 py-2 text-sm font-semibold text-slate-200 bg-white/10 rounded-md hover:bg-white/20 transition-colors"
                 >
                     Close
                 </button>
                 <button
+            type="button"
                     onClick={handleUpload}
                     className="px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-500 transition-colors"
                 >
@@ -203,6 +206,7 @@ const FileUploadModal: React.FC<ModalProps> = ({ isOpen, onClose, file, onUpload
             </>
           ) : (
             <button
+            type="button"
                 onClick={onClose}
                 className="px-4 py-2 text-sm font-semibold text-slate-200 bg-white/10 rounded-md hover:bg-white/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={status === 'success'}

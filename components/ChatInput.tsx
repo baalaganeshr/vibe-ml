@@ -84,7 +84,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
     <div>
       <form onSubmit={handleSubmit} className="bg-zinc-900/80 rounded-3xl p-2 flex items-start gap-2 border border-white/10 backdrop-blur-md shadow-lg focus-within:ring-1 focus-within:ring-white/20 focus-within:border-white/20">
         <button
-          type="button"
+            type="button"
           onClick={handleUploadClick}
           disabled={isStreaming}
           className="w-10 h-10 flex-shrink-0 rounded-full flex items-center justify-center text-slate-400 hover:text-indigo-400 hover:bg-white/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:outline-none"
@@ -113,7 +113,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
           disabled={isStreaming}
         />
         <button
-          type="submit"
+            type="submit"
           disabled={!text.trim() || isStreaming}
           className="w-10 h-10 flex-shrink-0 rounded-full bg-indigo-600 flex items-center justify-center text-white disabled:opacity-50 disabled:bg-slate-700 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:outline-none"
           aria-label="Send message"
